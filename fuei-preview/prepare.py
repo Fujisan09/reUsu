@@ -10,9 +10,20 @@ PREVIEWS = [
     ("2","手をかけて、また動かす。", "https://fuei-atelier.fujisan09.chatgpt.site/", "#fafaf8"),
 ]
 
-def page(key, label, source, color):
-    url = f"{BASE}{key}/"
-    title = f"藤栄工業｜第{key}案　{label}"
+SUBPAGES = {
+    "": "",
+    "pump-overhaul/": "ポンプ整備・オーバーホール",
+    "plant-maintenance/": "プラント保全・機械整備",
+    "steel-fabrication/": "架台製作・製缶溶接",
+    "equipment-installation/": "重量物の撤去・据付",
+    "fax/": "FAX相談用紙",
+}
+
+def page(key, label, source, color, path):
+    url = f"{BASE}{key}/{path}"
+    title = f"藤栄工業｜第{key}案　{SUBPAGES[path] or label}"
+    target = source + ('fax.pdf' if path == 'fax/' else path)
+    code = (HERE/'relay.js').read_text(encoding='utf-8') if path != 'fax/' else ''
     return f'''<!doctype html>
 <html lang="ja">
 <head>
@@ -34,8 +45,9 @@ def page(key, label, source, color):
 html,body{{padding:0;margin:0;width:100%;height:100%;overflow:hidden;background:{color}}}
 iframe{{border:none;display:block;position:absolute;inset:0;width:100%;height:100%;min-width:0}}
 </style>
+<script>{code}</script>
 </head>
-<body><iframe title="{title}" src="{source}" referrerpolicy="no-referrer" allowfullscreen allow="web-share; clipboard-write"></iframe></body>
+<body><iframe id="site" title="{title}" src="{target}" referrerpolicy="no-referrer" allowfullscreen allow="web-share; clipboard-write"></iframe></body>
 </html>
 '''
 
@@ -51,12 +63,14 @@ def prepare(mode):
     root.mkdir()
     choose = (HERE/'choose.html').read_text(encoding='utf-8')
     for key,label,src,color in PREVIEWS:
-        (root/key).mkdir()
-        (root/key/'index.html').write_text(page(key,label,src,color),encoding='utf-8')
+        for path in SUBPAGES:
+            folder = root/key/path
+            folder.mkdir(parents=True, exist_ok=True)
+            (folder/'index.html').write_text(page(key,label,src,color,path),encoding='utf-8')
         for rel in ('img/weld.webp','img/hands.webp','mark.svg'):
             choose=choose.replace(f'src="{key}/{rel}"',f'src="{src}{rel}"')
     (root/'index.html').write_text(choose,encoding='utf-8')
-    print('Ready: 3 small static review pages; no contact data or copies of source materials.')
+    print('Ready: linked review pages; no contact data or copies of source materials.')
 
 if __name__=='__main__':
     prepare(sys.argv[1])
