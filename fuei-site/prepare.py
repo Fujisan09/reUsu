@@ -150,6 +150,14 @@ def add_print_proof():
         asset = source/name
         require(asset.is_file() and not asset.is_symlink(), 'Invalid proof asset')
         shutil.copyfile(asset, dest/name)
+    # The direct reader embeds the encrypted original and two vector page previews.
+    # It never needs to fetch the card separately or launch a browser PDF plug-in.
+    reader = HERE/'card-reader/index.html'
+    require(reader.is_file() and not reader.is_symlink(), 'Missing inline print reader')
+    doc = reader.read_text(encoding='utf-8')
+    require('noindex,nofollow' in doc and 'application/octet-stream' in doc and
+            f'{BASE}meishi/11/pdf/' in doc, 'Invalid print reader')
+    put(dest/'pdf/index.html', doc)
 
 def prepare(mode):
     require(mode in {'publish','remove'}, 'Unknown publication mode')

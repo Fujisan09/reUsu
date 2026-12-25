@@ -72,7 +72,8 @@
     all('[data-side]').forEach(button => {
       button.querySelector('img').src = urls[button.dataset.side];
     });
-    q('#download').href = q('#openfile').href = urls.pdf;
+    q('#download').href = urls.pdf;
+    q('#openfile').href = baseURL + 'pdf/?openExternalBrowser=1#' + token;
     try {
       if (navigator.share && navigator.canShare && navigator.canShare({files:[file]})) q('#sharefile').hidden = false;
     } catch (_) {}
