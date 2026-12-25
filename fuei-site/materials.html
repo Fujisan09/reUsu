@@ -12,7 +12,7 @@
 <meta property="og:locale" content="ja_JP">
 <meta property="og:site_name" content="藤栄工業">
 <meta property="og:title" content="藤栄工業｜ホームページ関連資料">
-<meta property="og:description" content="Google検索・Googleマップの設定手順書、紹介画像、QRコードの3点を開けます。">
+<meta property="og:description" content="Google検索・Googleマップの設定手順書、紹介画像、QRコードを個別に保存するか、まとめてダウンロードできます。">
 <meta property="og:url" content="https://fujisan09.github.io/reUsu/fuei/share/">
 <meta property="og:image" content="https://fujisan09.github.io/reUsu/fuei/share/fuei-kogyo.jpg">
 <meta property="og:image:width" content="1200">
@@ -35,7 +35,29 @@ header a{color:inherit;font-size:14px;text-decoration:none}
 h1{font:600 clamp(23px,6vw,34px)/1.45 var(--serif);letter-spacing:.045em;margin:32px 0 8px}
 p{margin:0}
 .lead,.note,.kind{color:var(--muted);font-size:14px}
-.lead{margin-bottom:24px}
+.lead{margin-bottom:15px}
+[hidden]{display:none!important}
+.tools{display:flex;align-items:stretch;gap:9px;flex-wrap:wrap;margin:14px 0 0}
+.tools>*{flex:1 auto}
+.download,.file-share{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border:1px solid var(--ink);color:var(--ink);background:transparent;padding:10px 12px;font-family:inherit;font-size:15px;font-weight:600;line-height:1.45;cursor:pointer;text-decoration:none;text-align:center}
+.download svg,.file-share svg{width:19px;height:19px;flex:none}
+.download:hover,.file-share:hover{background:#eff1ed}
+.download:active,.file-share:active{background:#e3e6de}
+.bundle .download{font-size:clamp(16px,4vw,18px);padding:14px 8px;color:white;border-color:var(--accent);background:var(--accent)}
+.bundle .download:hover{background:#80271d}
+.bundle .download small{font-size:12px;font-weight:400}
+.bundle{margin-bottom:12px}
+.bundle .tools{display:grid;margin:0}
+.save-note{font-size:13px;color:var(--muted);margin-top:9px}
+section{scroll-margin-top:8px}
+section:target{border-color:var(--accent);background:#f7f3ed;box-shadow:0 0 0 6px #f7f3ed}
+.help{margin:0}
+.help summary{color:var(--ink)}
+.help ul{margin:0 0 20px;padding:12px 16px 12px 32px;background:#f0f1ec;font-size:14px}
+.help li+li{margin-top:8px}
+.print{gap:6px 18px;flex-wrap:wrap;margin-top:12px;margin-left:0}
+.print a{min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:370px){.tools>*{font-size:14px;padding-inline:7px}.bundle .download{gap:5px}.bundle .download small{font-size:11px}}
 section{border-top:1px solid var(--line);padding:22px 0}
 section:first-of-type{border-color:var(--ink)}
 .action{gap:clamp(12px,4vw,26px);color:inherit;text-decoration:none;min-height:86px}
@@ -49,7 +71,7 @@ h2{font-size:clamp(16px,4vw,21px);line-height:1.55;margin:3px 0 5px;letter-spaci
 .open,summary{font-size:14px;font-weight:600;color:var(--accent);text-decoration:underline;text-underline-offset:.22em}
 .open:after{content:" ↗";font-family:sans-serif}
 .action:hover .open,summary:hover,header a:hover{color:#68211b}
-details,.print{margin-left:calc(clamp(76px,23vw,128px) + clamp(12px,4vw,26px))}
+section details{margin-left:calc(clamp(76px,23vw,128px) + clamp(12px,4vw,26px))}
 summary,.print{display:flex;align-items:center;min-height:44px;cursor:pointer;font-size:14px}
 summary{list-style:none;text-decoration:none}
 summary::-webkit-details-marker{display:none}
@@ -74,14 +96,34 @@ footer{border-top:1px solid var(--line);padding-top:22px}
 </style>
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="send" viewBox="0 0 24 24"><path d="M12 15V3m-4 4 4-4 4 4M7 10H4v11h16V10h-3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
 <header>
   <a class="brand" href="../"><img src="../mark.svg" alt="" width="42" height="42"><span>藤栄工業<small lang="en">FUEI KOGYO</small></span></a>
   <a href="../">公式サイト <span aria-hidden="true">↗</span></a>
 </header>
 <main>
   <h1>ホームページ関連資料</h1>
-  <p class="lead">資料をタップして開けます。スマホで画像を保存するときは、開いた画像を長押ししてください。</p>
-  <section>
+  <p class="lead">設定手順書と紹介画像、公式サイトのQRコードを保存できます。</p>
+  <div class="bundle">
+    <div class="tools">
+      <a href="fuei.zip" download="fuei.zip" class="download"><svg aria-hidden="true"><use href="#down"/></svg>3点まとめてダウンロード <small>ZIP</small></a>
+      <button type="button" class="file-share" id="share-all" hidden><svg aria-hidden="true"><use href="#send"/></svg>3点をファイルで共有</button>
+    </div>
+    <p class="save-note">ZIPを開くと、PDF・JPG・PNGが1点ずつ入っています。</p>
+    <details class="help">
+      <summary>保存先・LINEで保存できないとき</summary>
+      <ul>
+        <li><strong>LINEで開いた方</strong>　メニューから「ブラウザで開く」を選ぶか、リンクをコピーしてSafariやChromeに貼り付けてください。</li>
+        <li><strong>iPhone</strong>　「ファイル」アプリで「ダウンロード」を開き、fuei.zip をタップすると展開できます。PDFが表示されたときは、共有ボタンから「“ファイル”に保存」を選びます。</li>
+        <li><strong>Android</strong>　Chromeのメニューから「ダウンロード」を開きます。ZIPはファイル管理アプリから展開できます。</li>
+        <li><strong>写真に保存するには</strong>　「画像を開く」または「QRコードを開く」を押し、画像を長押しして保存します。</li>
+      </ul>
+    </details>
+  </div>
+  <section id="guide">
     <a href="google.pdf" class="action">
       <span class="thumb">
         <svg viewBox="0 0 64 79" fill="none" aria-hidden="true">
@@ -97,6 +139,10 @@ footer{border-top:1px solid var(--line);padding-top:22px}
         <span class="open">手順書を開く</span>
       </div>
     </a>
+    <div class="tools">
+      <a href="google.pdf" download="fuei-google.pdf" class="download" aria-label="設定手順書をダウンロード（PDF）"><svg aria-hidden="true"><use href="#down"/></svg>PDFをダウンロード</a>
+      <button type="button" class="file-share" aria-label="設定手順書を共有・保存" hidden><svg aria-hidden="true"><use href="#send"/></svg>共有・保存</button>
+    </div>
     <details>
       <summary>ここで手順を読む</summary>
       <div class="guide">
@@ -119,7 +165,7 @@ footer{border-top:1px solid var(--line);padding-top:22px}
       </div>
     </details>
   </section>
-  <section>
+  <section id="photo">
     <a href="fuei-kogyo.jpg" class="action">
       <span class="thumb"><img class="cover" src="fuei-kogyo.jpg" width="1200" height="630" alt=""></span>
       <div>
@@ -128,8 +174,12 @@ footer{border-top:1px solid var(--line);padding-top:22px}
         <span class="open">画像を開く</span>
       </div>
     </a>
+    <div class="tools">
+      <a href="fuei-kogyo.jpg" download="fuei-kogyo.jpg" class="download" aria-label="紹介用画像をダウンロード（JPG）"><svg aria-hidden="true"><use href="#down"/></svg>JPGをダウンロード</a>
+      <button type="button" class="file-share" aria-label="紹介用画像を共有・保存" hidden><svg aria-hidden="true"><use href="#send"/></svg>共有・保存</button>
+    </div>
   </section>
-  <section>
+  <section id="qr">
     <a href="qr.png" class="action">
       <span class="thumb"><img src="qr.png" width="94" height="94" alt=""></span>
       <div>
@@ -138,11 +188,18 @@ footer{border-top:1px solid var(--line);padding-top:22px}
         <span class="open">QRコードを開く</span>
       </div>
     </a>
-    <a class="print" href="qr.pdf">印刷用のQRコード付きPDF</a>
+    <div class="tools">
+      <a href="qr.png" download="fuei-qr.png" class="download" aria-label="QRコードをダウンロード（PNG）"><svg aria-hidden="true"><use href="#down"/></svg>PNGをダウンロード</a>
+      <button type="button" class="file-share" aria-label="QRコードを共有・保存" hidden><svg aria-hidden="true"><use href="#send"/></svg>共有・保存</button>
+    </div>
+    <div class="print">
+      <a href="qr.pdf">印刷用PDFを開く</a>
+      <a href="qr.pdf" download="fuei-qr-print.pdf">印刷用PDFを保存</a>
+    </div>
   </section>
 </main>
 <footer>
-  <a class="share" href="https://line.me/R/share?text=%E8%97%A4%E6%A0%84%E5%B7%A5%E6%A5%AD%EF%BD%9C%E3%83%9B%E3%83%BC%E3%83%A0%E3%83%9A%E3%83%BC%E3%82%B8%E9%96%A2%E9%80%A3%E8%B3%87%E6%96%99%0AGoogle%E6%A4%9C%E7%B4%A2%E3%83%BBGoogle%E3%83%9E%E3%83%83%E3%83%97%E3%81%AE%E8%A8%AD%E5%AE%9A%E6%89%8B%E9%A0%86%E6%9B%B8%E3%80%81%E7%B4%B9%E4%BB%8B%E7%94%BB%E5%83%8F%E3%80%81QR%E3%82%B3%E3%83%BC%E3%83%89%E3%81%AF%E3%81%93%E3%81%A1%E3%82%89%E3%81%A7%E3%81%99%E3%80%82%0Ahttps%3A%2F%2Ffujisan09.github.io%2FreUsu%2Ffuei%2Fshare%2F">資料のリンクをLINEで送る <span aria-hidden="true">↗</span></a>
+  <a class="share" href="https://line.me/R/share?text=%E8%97%A4%E6%A0%84%E5%B7%A5%E6%A5%AD%EF%BD%9C%E3%83%9B%E3%83%BC%E3%83%A0%E3%83%9A%E3%83%BC%E3%82%B8%E9%96%A2%E9%80%A3%E8%B3%87%E6%96%99%0AGoogle%E6%A4%9C%E7%B4%A2%E3%83%BBGoogle%E3%83%9E%E3%83%83%E3%83%97%E3%81%AE%E8%A8%AD%E5%AE%9A%E6%89%8B%E9%A0%86%E6%9B%B8%E3%80%81%E7%B4%B9%E4%BB%8B%E7%94%BB%E5%83%8F%E3%80%81QR%E3%82%B3%E3%83%BC%E3%83%89%E3%82%92%E3%81%93%E3%81%A1%E3%82%89%E3%81%8B%E3%82%89%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89%E3%81%A7%E3%81%8D%E3%81%BE%E3%81%99%E3%80%82%0Ahttps%3A%2F%2Ffujisan09.github.io%2FreUsu%2Ffuei%2Fshare%2F%3FopenExternalBrowser%3D1">資料のリンクをLINEで送る <span aria-hidden="true">↗</span></a>
   <button class="copy" type="button" hidden>3点の個別リンクをコピー</button>
   <p id="status" role="status"></p>
   <textarea id="links" readonly hidden rows="11" aria-label="LINEに貼り付ける文面"></textarea>
@@ -153,7 +210,8 @@ const button = document.querySelector('.copy');
 const field = document.querySelector('#links');
 const info = document.querySelector('#status');
 const labels = ['📄 Google検索・Googleマップ設定手順書', '📷 ホームページ紹介用画像', '📱 ホームページのQRコード'];
-const links = Array.from(document.querySelectorAll('main .action'));
+const sections = Array.from(document.querySelectorAll('main section'));
+const links = sections.map(section => new URL('?openExternalBrowser=1#' + section.id, location.href));
 field.value = links.map((a, i) => labels[i] + '\n' + a.href).join('\n\n');
 button.hidden = false;
 button.addEventListener('click', async () => {
@@ -169,6 +227,47 @@ button.addEventListener('click', async () => {
     field.setSelectionRange(0, field.value.length);
   }
 });
+// Prepare real files before a tap so mobile browsers keep the share gesture.
+function enableFileSharing(control, files) {
+  if (!navigator.canShare({files})) return;
+  control.hidden = false;
+  control.addEventListener('click', async () => {
+    const tools = control.parentElement;
+    let notice = tools.nextElementSibling;
+    if (!notice || !notice.classList.contains('share-result')) {
+      notice = document.createElement('p');
+      notice.className = 'save-note share-result';
+      notice.setAttribute('role', 'status');
+      tools.after(notice);
+    }
+    notice.textContent = '';
+    try {
+      await navigator.share({files});
+    } catch (err) {
+      if (err.name !== 'AbortError') notice.textContent = '共有できない場合は、ダウンロードボタンで保存してから送ってください。';
+    }
+  });
+}
+async function prepareFile(section) {
+  const a = section.querySelector('a[download]');
+  const type = {pdf:'application/pdf', jpg:'image/jpeg', png:'image/png'}[a.download.split('.').pop()];
+  try {
+    const response = await fetch(a.href, {credentials:'omit', redirect:'error'});
+    if (!response.ok) return;
+    const blob = await response.blob();
+    if (!blob.size || blob.type !== type) return;
+    const file = new File([blob], a.download, {type});
+    enableFileSharing(section.querySelector('.file-share'), [file]);
+    return file;
+  } catch {
+    // Regular links work even if this browser blocks Web Share or file fetching.
+  }
+}
+if (window.isSecureContext && window.File && navigator.share && navigator.canShare) {
+  Promise.all(sections.map(prepareFile)).then(files => {
+    if (files.every(Boolean)) enableFileSharing(document.querySelector('#share-all'), files);
+  }).catch(() => {});
+}
 </script>
 </body>
 </html>

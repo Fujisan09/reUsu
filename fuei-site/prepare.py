@@ -3,6 +3,7 @@ from pathlib import Path
 from html import escape
 from urllib.parse import unquote, urljoin
 from xml.etree import ElementTree as ET
+from zipfile import ZipFile
 import json
 import re
 import shutil
@@ -14,6 +15,11 @@ BASE = 'https://fujisan09.github.io/reUsu/fuei/'
 OUT = Path('public')
 SITE = OUT / 'fuei'
 SLUGS = ('', 'pump-overhaul/', 'plant-maintenance/', 'steel-fabrication/', 'equipment-installation/')
+DOWNLOADS = {
+    'google.pdf':'fuei-google.pdf',
+    'fuei-kogyo.jpg':'fuei-kogyo.jpg',
+    'qr.png':'fuei-qr.png',
+}
 NS = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
 MISSING = """<!doctype html>
 <html lang="ja"><meta charset="utf-8">
@@ -103,9 +109,14 @@ def prepare(mode):
     materials=(HERE/'materials.html').read_text(encoding='utf-8')
     require('name="robots" content="noindex,nofollow' in materials and
             f'property="og:url" content="{BASE}share/"' in materials, 'Incorrect materials metadata')
-    for name in ('google.pdf','fuei-kogyo.jpg','qr.png','qr.pdf'):
-        require((SOURCE/'share'/name).is_file() and f'href="{name}"' in materials, 'Missing material '+name)
+    for name, saved in {**DOWNLOADS,'qr.pdf':'fuei-qr-print.pdf'}.items():
+        require((SOURCE/'share'/name).is_file() and f'href="{name}" download="{saved}"' in materials, 'Missing download '+name)
+    require('href="fuei.zip" download="fuei.zip"' in materials, 'Missing download bundle')
     shutil.copytree(SOURCE,SITE)
+    # Include only the three files named on the page, never the entire share directory.
+    with ZipFile(SITE/'share/fuei.zip','w') as bundle:
+        for name, saved in DOWNLOADS.items():
+            bundle.write(SITE/'share'/name, saved)
     put(SITE/'share/index.html',materials)
     put(OUT/'404.html',MISSING+f'<a style="color:#923428" href="{BASE}">藤栄工業のホームページへ</a></body></html>')
     put(OUT/'robots.txt',robots)
