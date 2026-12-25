@@ -100,7 +100,13 @@ def prepare(mode):
     require([u.text for u in sitemap.iter(NS+'loc')]==[BASE+p for p in SLUGS],'XML sitemap mismatch')
     robots=(SOURCE/'robots.txt').read_text(encoding='utf-8')
     require('Disallow:' not in robots and 'Sitemap: '+BASE+'sitemap.xml' in robots,'Incorrect robots rules')
+    materials=(HERE/'materials.html').read_text(encoding='utf-8')
+    require('name="robots" content="noindex,nofollow' in materials and
+            f'property="og:url" content="{BASE}share/"' in materials, 'Incorrect materials metadata')
+    for name in ('google.pdf','fuei-kogyo.jpg','qr.png','qr.pdf'):
+        require((SOURCE/'share'/name).is_file() and f'href="{name}"' in materials, 'Missing material '+name)
     shutil.copytree(SOURCE,SITE)
+    put(SITE/'share/index.html',materials)
     put(OUT/'404.html',MISSING+f'<a style="color:#923428" href="{BASE}">藤栄工業のホームページへ</a></body></html>')
     put(OUT/'robots.txt',robots)
     put(SITE/'line/index.html',share_page(pages['']))
