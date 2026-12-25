@@ -1,0 +1,113 @@
+"""Assemble the official static site for the existing manual GitHub Pages deployment."""
+from pathlib import Path
+from html import escape
+from urllib.parse import unquote, urljoin
+from xml.etree import ElementTree as ET
+import json
+import re
+import shutil
+import sys
+
+HERE = Path(__file__).resolve().parent
+SOURCE = HERE / 'website'
+BASE = 'https://fujisan09.github.io/reUsu/fuei/'
+OUT = Path('public')
+SITE = OUT / 'fuei'
+SLUGS = ('', 'pump-overhaul/', 'plant-maintenance/', 'steel-fabrication/', 'equipment-installation/')
+NS = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
+MISSING = """<!doctype html>
+<html lang="ja"><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ページが見つかりません</title>
+<body style="font:16px/2 sans-serif;text-align:center;padding:18vh 14px;color:#212b28;background:#fafaf8">
+<p>このページは現在公開されていません。</p>"""
+
+def require(test, message):
+    if not test:
+        raise ValueError(message)
+
+def put(file, text):
+    file.parent.mkdir(parents=True, exist_ok=True)
+    file.write_text(text,encoding='utf-8')
+
+def check_doc(doc, url):
+    for tag in ['<iframe', 'chatgpt.', 'noindex', 'data-design=', '第2案', '第1案', 'デザイン2案', '確認用の', 'streetAddress', 'postalCode']:
+        require(tag not in unquote(doc), 'Unexpected text '+tag+' on '+url)
+    for tag in ['<h1','<main', '藤栄工業','広島県福山市','name="robots" content="index,follow',
+                f'rel="canonical" href="{url}"', f'property="og:url" content="{url}"', 'property="og:image:alt"']:
+        require(tag in doc,'Missing '+tag+' on '+url)
+    data=json.loads(re.search(r'<script type="application/ld\+json">(.+?)</script>',doc)[1])
+    graph = {item['@type']:item for item in data['@graph']}
+    require(graph['Organization']['url']==BASE and graph['WebPage']['url']==url,'Invalid schema entity')
+    require(graph['Organization']['address']['addressLocality']=='福山市','Incorrect locality')
+    if url != BASE:
+        require(graph['Service']['url']==url and graph['BreadcrumbList']['itemListElement'][1]['item']==url, 'Invalid service')
+    image=re.search(r'property="og:image" content="([^"]+)"',doc)[1]
+    require(image.startswith(BASE+'share/') and (SOURCE/image.removeprefix(BASE)).is_file(),'Missing social image')
+
+def share_page(doc):
+    # A new URL for messengers which still use the former preview card.
+    # Keep the canonical company page and make it usable without JS or a redirect.
+    doc=doc.replace(f'property="og:url" content="{BASE}"',f'property="og:url" content="{BASE}line/"')
+    def absolute(match):
+        path=match[2]
+        if path.startswith(('#','tel:', 'https:', 'data:')):
+            return match[0]
+        return match[1]+'="'+urljoin(BASE,path)+'"'
+    doc=re.sub(r'\b(href|src|poster|data-portrait)="([^"]+)"',absolute,doc)
+    # Share a readable canonical link on copy. Visible content and form actions are identical.
+    return doc.replace('</head>',"""<script>
+if (location.pathname === '/reUsu/fuei/line/') {
+  history.replaceState(null, '', '/reUsu/fuei/' + location.search + location.hash);
+}
+</script>
+</head>""")
+
+def moved(url, doc):
+    # Compatibility for bookmarks shared before the launch, including deep links.
+    social='\n'.join(line for line in doc.splitlines() if line.startswith(('<title>','<meta name="description"', '<meta property="og:', '<meta name="twitter:')))
+    return f"""<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="{escape(url)}">
+{social}
+<script>location.replace({json.dumps(url)} + location.search + location.hash)</script>
+<meta http-equiv="refresh" content="0; url={escape(url)}">
+</head>
+<body><a href="{escape(url)}">藤栄工業のページを開く</a></body>
+</html>"""
+
+def prepare(mode):
+    require(mode in {'publish','remove'}, 'Unknown publication mode')
+    OUT.mkdir(exist_ok=False)
+    if mode == 'remove':
+        put(OUT/'404.html', MISSING+'</body></html>')
+        put(OUT/'robots.txt','User-agent: *\nDisallow: /\n')
+        return
+    for asset in SOURCE.rglob('*'):
+        require(not asset.is_symlink() and not asset.name.startswith('.'),'Unexpected hidden file or symlink')
+        if asset.is_file():
+            require(asset.suffix in {'.html','.txt','.pdf','.mp4','.svg','.js','.css','.woff','.webp','.jpg','.png','.xml'},'Unexpected file')
+    require(len(list(SOURCE.rglob('*.html'))) == len(SLUGS),'Unexpected HTML files')
+    pages={slug:(SOURCE/slug/'index.html').read_text(encoding='utf-8') for slug in SLUGS}
+    for slug,doc in pages.items():
+        check_doc(doc, BASE+slug)
+    sitemap=ET.parse(SOURCE/'sitemap.xml')
+    require([u.text for u in sitemap.iter(NS+'loc')]==[BASE+p for p in SLUGS],'XML sitemap mismatch')
+    robots=(SOURCE/'robots.txt').read_text(encoding='utf-8')
+    require('Disallow:' not in robots and 'Sitemap: '+BASE+'sitemap.xml' in robots,'Incorrect robots rules')
+    shutil.copytree(SOURCE,SITE)
+    put(OUT/'404.html',MISSING+f'<a style="color:#923428" href="{BASE}">藤栄工業のホームページへ</a></body></html>')
+    put(OUT/'robots.txt',robots)
+    put(SITE/'line/index.html',share_page(pages['']))
+    for slug,doc in pages.items():
+        put(SITE/'2'/slug/'index.html',moved(BASE+slug,doc))
+    put(SITE/'2/fax/index.html',moved(BASE+'fax.pdf','<title>藤栄工業｜FAX相談用紙</title>'))
+    print('Ready: 5 public pages, XML sitemap, LINE sharing URL, 6 legacy addresses. No external frame.')
+
+if __name__=='__main__':
+    prepare(sys.argv[1])

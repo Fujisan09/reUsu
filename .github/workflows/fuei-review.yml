@@ -3,11 +3,11 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "Publish or take down the selected site"
+        description: "Publish or take down the official website"
         required: true
         type: choice
         options:
-          - preview
+          - publish
           - remove
 
 permissions: {}
@@ -23,11 +23,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          sparse-checkout: fuei-preview
+          sparse-checkout: fuei-site
       - name: Prepare Pages content
         env:
           MODE: ${{ inputs.mode }}
-        run: python3 -I fuei-preview/prepare.py "$MODE"
+        run: python3 -I fuei-site/prepare.py "$MODE"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
