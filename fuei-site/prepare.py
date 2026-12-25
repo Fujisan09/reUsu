@@ -87,6 +87,53 @@ def moved(url, doc):
 <body><a href="{escape(url)}">藤栄工業のページを開く</a></body>
 </html>"""
 
+def add_business_cards():
+    # Keep this review gallery independent of the company's indexed pages.
+    source=HERE/'meishi'
+    target=SITE/'meishi'
+    target.mkdir()
+    html=(source/'index.html').read_text(encoding='utf-8')
+    require('content="noindex,nofollow,noimageindex' in html and
+            f'property="og:url" content="{BASE}meishi/"' in html, 'Invalid gallery metadata')
+    require(html.count('<!-- DESIGNS -->')==1,'Missing gallery slot')
+    options=json.loads((source/'designs.json').read_text(encoding='utf-8'))
+    require(len(options)==20 and len({item['name'] for item in options})==20,'Missing design')
+    # Copy only the specific public materials. No project files or private source data.
+    for name in ('gallery.css','gallery.js','preview.jpg','overview.jpg','fuei-cards.pdf'):
+        shutil.copyfile(source/name,target/name)
+    for folder in ('small','large'):
+        (target/folder).mkdir()
+    entries=[]
+    for number,item in enumerate(options,1):
+        code=f'{number:02}'
+        orient='h' if number<=16 else 'v'
+        width,height=(728,440) if orient=='h' else (440,728)
+        name=escape(item['name'])
+        note=escape(item['text'])
+        sides=[]
+        for face,caption in [('front','表面'),('back','裏面')]:
+            filename=f'{code}-{face}.jpg'
+            for folder in ('small','large'):
+                asset=source/folder/filename
+                require(not asset.is_symlink() and asset.stat().st_size>1024, 'Invalid card '+filename)
+                shutil.copyfile(asset,target/folder/filename)
+            load='eager' if number<=3 else 'lazy'
+            sides.append(f'''<a class="face {face}" href="large/{filename}" data-side="{face}" aria-label="{code} {name}の表裏を拡大（{caption}から）">
+              <img loading="{load}" decoding="async" width="{width}" height="{height}" src="small/{filename}" alt="{code} {name} {caption}">
+              <span class="side-label">{caption}</span>
+            </a>''')
+        entries.append(f'''<article class="design {orient}" data-code="{code}" data-note="{note}" aria-labelledby="name-{code}">
+          <div class="faces">{"".join(sides)}</div>
+          <h2 id="name-{code}"><span class="no">{code}</span><span class="title">{name}</span></h2>
+          <button type="button" class="choose dynamic" aria-pressed="false" aria-label="{code} {name}を選ぶ"><svg aria-hidden="true"><use href="#i-plus"/></svg><span>選ぶ</span></button>
+        </article>''')
+    put(target/'index.html',html.replace('<!-- DESIGNS -->',chr(10).join(entries)))
+    with ZipFile(target/'fuei-meishi.zip','w') as z:
+        for name in ('overview.jpg','fuei-cards.pdf'):
+            z.write(target/name,name)
+        for asset in sorted((target/'large').glob('*.jpg')):
+            z.write(asset,'cards/'+asset.name)
+
 def prepare(mode):
     require(mode in {'publish','remove'}, 'Unknown publication mode')
     OUT.mkdir(exist_ok=False)
@@ -118,13 +165,14 @@ def prepare(mode):
         for name, saved in DOWNLOADS.items():
             bundle.write(SITE/'share'/name, saved)
     put(SITE/'share/index.html',materials)
+    add_business_cards()
     put(OUT/'404.html',MISSING+f'<a style="color:#923428" href="{BASE}">藤栄工業のホームページへ</a></body></html>')
     put(OUT/'robots.txt',robots)
     put(SITE/'line/index.html',share_page(pages['']))
     for slug,doc in pages.items():
         put(SITE/'2'/slug/'index.html',moved(BASE+slug,doc))
     put(SITE/'2/fax/index.html',moved(BASE+'fax.pdf','<title>藤栄工業｜FAX相談用紙</title>'))
-    print('Ready: 5 public pages, XML sitemap, LINE sharing URL, 6 legacy addresses. No external frame.')
+    print('Ready: 5 public pages, XML sitemap, LINE sharing URL, 6 legacy addresses, 20 two-sided cards. No external frame.')
 
 if __name__=='__main__':
     prepare(sys.argv[1])
