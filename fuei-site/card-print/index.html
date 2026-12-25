@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>藤栄工業｜名刺の確認と印刷</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noimageindex,noarchive">
+<meta name="theme-color" content="#f7f5f0">
+<meta name="format-detection" content="telephone=no">
+<meta name="description" content="名刺の表裏を確認し、入稿用PDFを保存できます。アクセアでの注文手順も掲載しています。">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="藤栄工業">
+<meta property="og:title" content="藤栄工業｜名刺の確認と印刷">
+<meta property="og:description" content="名刺の表裏、入稿用PDF、アクセアの注文手順をまとめました。">
+<meta property="og:url" content="https://fujisan09.github.io/reUsu/fuei/meishi/11/">
+<meta property="og:image" content="https://fujisan09.github.io/reUsu/fuei/meishi/11/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="藤栄工業　名刺の確認と印刷">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'self'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<link rel="icon" href="../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="print.css">
+<script src="print.js" defer></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true">
+ <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+ <symbol id="save" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 15v5h18v-5"/></symbol>
+ <symbol id="out" viewBox="0 0 24 24"><path d="M6 18 19 5H8m11 0v11"/></symbol>
+ <symbol id="plus" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+ <symbol id="copy" viewBox="0 0 24 24"><path d="M8 8h13v13H8zM5 16H3V3h13v2"/></symbol>
+ <symbol id="share" viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M7 10H3v11h18V10h-4"/></symbol>
+</svg>
+<header class="wrap head">
+ <div class="brand">藤栄工業<small lang="en">FUEI KOGYO</small></div>
+ <button id="guide" type="button">注文手順<svg aria-hidden="true"><use href="#down"/></svg></button>
+</header>
+<main class="wrap">
+ <div id="unlock" class="narrow">
+  <h1>名刺の確認と印刷</h1>
+  <div class="loading" role="status" id="load-state">名刺を読み込んでいます…</div>
+  <noscript><p>名刺の表示にはJavaScriptが必要です。SafariかChromeで、届いたリンクを開いてください。</p></noscript>
+  <div id="reopen" hidden>
+   <p id="how-open">LINEで届いたリンクを長押ししてコピーし、下に貼り付けてください。末尾の「#」以降も必要です。</p>
+   <label for="paste">届いたリンク</label>
+   <input type="password" aria-describedby="how-open" id="paste" inputmode="url" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
+   <button id="open" class="primary" type="button">名刺を開く</button>
+   <p id="paste-status" role="alert"></p>
+  </div>
+  <button hidden id="retry" class="primary" type="button">再読み込み</button>
+ </div>
+ <section id="proof" hidden aria-labelledby="proof-title">
+  <div class="title">
+   <h1 id="proof-title">名刺の仕上がり</h1>
+   <span>11　墨と真鍮</span>
+  </div>
+  <p class="intro">画像をタップすると拡大できます。<span>お名前・住所・連絡先をご確認ください。</span></p>
+  <div class="pair">
+   <button data-side="front" aria-haspopup="dialog" aria-label="表面を拡大">
+    <span>表面 <svg aria-hidden="true"><use href="#plus"/></svg></span><img alt="表面　氏名、住所、連絡先" width="1820" height="1100">
+   </button>
+   <button data-side="back" aria-haspopup="dialog" aria-label="裏面を拡大">
+    <span>裏面 <svg aria-hidden="true"><use href="#plus"/></svg></span><img alt="裏面　事業内容と公式サイトのQRコード" width="1820" height="1100">
+   </button>
+  </div>
+  <div class="file">
+   <div class="download">
+    <a class="primary" id="download" download="fuei-11.pdf"><svg aria-hidden="true"><use href="#save"/></svg>入稿用PDFを保存</a>
+    <p><b>fuei-11.pdf</b>　全2ページ（表・裏）</p>
+   </div>
+   <div class="choose-save">
+    <a id="openfile" target="_blank" rel="noopener noreferrer">PDFを開く<svg aria-hidden="true"><use href="#out"/></svg></a>
+    <button type="button" id="sharefile" hidden><svg aria-hidden="true"><use href="#share"/></svg>PDFを共有</button>
+    <details id="save-tips">
+     <summary>保存できないとき</summary>
+     <p>LINEの画面で開いている場合は、メニューの「ブラウザで開く」を選びます。うまくいかない場合は、トーク内のリンクを長押ししてコピーし、SafariまたはChromeに貼り付けてください。</p>
+     <p><b>iPhone</b>　「PDFを共有」または「PDFを開く」から共有マークを押し、「“ファイル”に保存」を選択します。</p>
+     <p><b>Android</b>　Chromeで「入稿用PDFを保存」を押し、「ファイル」の「ダウンロード」を確認します。</p>
+    </details>
+   </div>
+  </div>
+  <p id="save-status" role="status"></p>
+  <p class="fine print-note">PDFは塗り足しを含む97×61mmです。四辺に3mmずつ背景を延ばしているため、上の見本より少し広く見えます。サイズを変えずに入稿してください。</p>
+ </section>
+ <section class="panel" id="order" aria-labelledby="heading">
+  <h2 id="heading" tabindex="-1">アクセアでの注文手順</h2>
+  <p class="lead">スマホから注文できます。初めてなら、まずは100枚がおすすめです。</p>
+  <div class="cols">
+   <div>
+    <h3 class="minor">おすすめの印刷設定</h3>
+    <dl>
+     <div><dt>仕上がり</dt><dd>横型　91 × 55 mm</dd></div>
+     <div><dt>印刷色</dt><dd>両面カラー</dd></div>
+     <div><dt>用紙</dt><dd>マットポスト（厚手・220kg）</dd></div>
+     <div><dt>部数</dt><dd>100枚　1種類</dd></div>
+    </dl>
+    <p class="fine reason">マットポストは光沢を抑えた厚手の紙です。真鍮色の部分もカラーで印刷します。金箔や金属インクの光沢はありません。</p>
+    <div class="estimate">
+     <h3>100枚の料金目安<small>税込</small></h3>
+     <p>店頭受取 <strong>429<span>円</span></strong></p>
+     <p>通常配送 <strong>979<span>円</span></strong></p>
+     <p class="fine">配送は印刷429円＋送料550円です。注文画面の最新の合計金額をご確認ください。</p>
+    </div>
+   </div>
+   <ol>
+    <li><h3>PDFをスマホに保存</h3><p>上の「入稿用PDFを保存」を押して、<b>fuei-11.pdf</b> を保存します。表と裏が1つにまとまっています。</p></li>
+    <li><h3>アクセアにログイン</h3><p>「アクセア EXPRESS」の名刺印刷を開きます。初めての方は「新規会員登録」（無料）から登録し、届いたメールのURLを開いて本登録を済ませます。</p></li>
+    <li><h3>料金表から両面カラーを選択</h3><p>「100枚」の行の「両面カラー」の金額をタップ。カートで用紙を<b>マットポスト（220kg）</b>にして、部数を確認します。</p></li>
+    <li><h3>保存したPDFを1つ入稿</h3><p>注文手続きへ進み、「入稿ファイルアップロード」の「参照」から <b>fuei-11.pdf</b> を選択します。1ページ目が氏名、2ページ目がQRコードです。スクリーンショットは使いません。</p></li>
+    <li><h3>受取方法と合計を確認して注文</h3><p>通常配送か店頭受取を選び、届け先または受取店舗、支払方法、合計を確認して注文を確定します。注文後は登録メールを確認してください。受付日確定後は変更・キャンセルができません。</p></li>
+   </ol>
+  </div>
+  <div class="memo">
+   <h3>「その他ご要望」に添える文面<span>任意</span></h3>
+   <p id="note">名刺1種類、横91×55mm、両面カラーです。PDFの1ページ目が表面（氏名）、2ページ目が裏面（QRコード）です。表裏の上端をそろえ、原寸で印刷してください。四辺に各3mmの塗り足しがあります。</p>
+   <button class="secondary" type="button" id="copy-note"><svg aria-hidden="true"><use href="#copy"/></svg><span>文面をコピー</span></button>
+  </div>
+  <div class="visit">
+   <a class="primary" id="accea" href="https://ex.accea.co.jp/bizcard" target="_blank" rel="noreferrer noopener">アクセアの名刺印刷を開く<svg aria-hidden="true"><use href="#out"/></svg></a>
+   <p class="fine">公式の料金表が開きます。ここでは注文は確定しません。</p>
+  </div>
+  <div class="refs"><span>アクセア公式</span><a href="https://ex.accea.co.jp/usersguide/orderflow" target="_blank" rel="noreferrer noopener">注文の流れ</a><a href="https://ex.accea.co.jp/usersguide/deli" target="_blank" rel="noreferrer noopener">送料</a><a href="https://ex.accea.co.jp/usersguide/about_data_bizcard" target="_blank" rel="noreferrer noopener">入稿ガイド</a></div>
+ </section>
+ <section id="line" class="narrow" hidden aria-label="リンクを渡す">
+  <button id="copy-link" class="secondary" type="button"><svg aria-hidden="true"><use href="#copy"/></svg><span>LINE用の案内をコピー</span></button>
+  <p class="fine">リンクを知っている方は、住所や携帯番号を含む名刺を開けます。送信先をご確認ください。</p>
+ </section>
+ <div id="manual" hidden class="narrow">
+  <label for="manual-area">長押ししてコピーしてください。</label>
+  <textarea id="manual-area" rows="7" readonly spellcheck="false"></textarea>
+ </div>
+ <p class="sr" role="status" id="status"></p>
+</main>
+<footer class="wrap">藤栄工業 <span>FUEI KOGYO</span></footer>
+<dialog id="zoom" hidden aria-labelledby="zoomh">
+ <div class="viewer">
+  <div class="bar"><h2 id="zoomh">表面</h2><button id="close" aria-label="閉じる" type="button"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <div id="scroll"><div class="pad"><img alt="" id="big" width="1820" height="1100"></div></div>
+  <div class="zoom-tools"><button id="magnify" type="button" aria-pressed="false">さらに拡大</button><button id="turn" type="button">裏面を見る</button></div>
+ </div>
+</dialog>
+</body>
+</html>

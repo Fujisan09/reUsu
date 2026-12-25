@@ -134,6 +134,23 @@ def add_business_cards():
         for asset in sorted((target/'large').glob('*.jpg')):
             z.write(asset,'cards/'+asset.name)
 
+def add_print_proof():
+    # Public shell and encrypted package only. The URL fragment is kept out of the repository.
+    source = HERE/'card-print'
+    dest = SITE/'meishi/11'
+    names = {'index.html', 'print.css', 'print.js', 'cover.jpg', 'card.bin'}
+    require({p.name for p in source.iterdir()} == names, 'Unexpected proof asset')
+    html = (source/'index.html').read_text(encoding='utf-8')
+    require('content="noindex,nofollow,noimageindex' in html and
+            f'property="og:url" content="{BASE}meishi/11/"' in html, 'Invalid proof metadata')
+    blob = (source/'card.bin').read_bytes()
+    require(len(blob) > 28 and not blob.startswith((b'%PDF', b'{', b'\xff\xd8')), 'Expected an encrypted package')
+    dest.mkdir()
+    for name in names:
+        asset = source/name
+        require(asset.is_file() and not asset.is_symlink(), 'Invalid proof asset')
+        shutil.copyfile(asset, dest/name)
+
 def prepare(mode):
     require(mode in {'publish','remove'}, 'Unknown publication mode')
     OUT.mkdir(exist_ok=False)
@@ -166,6 +183,7 @@ def prepare(mode):
             bundle.write(SITE/'share'/name, saved)
     put(SITE/'share/index.html',materials)
     add_business_cards()
+    add_print_proof()
     put(OUT/'404.html',MISSING+f'<a style="color:#923428" href="{BASE}">藤栄工業のホームページへ</a></body></html>')
     put(OUT/'robots.txt',robots)
     put(SITE/'line/index.html',share_page(pages['']))
