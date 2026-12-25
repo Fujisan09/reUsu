@@ -1,9 +1,9 @@
-name: Publish Fuei review
+name: Fuei website
 on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "Preview / remove the two temporary designs"
+        description: "Publish or take down the selected site"
         required: true
         type: choice
         options:
@@ -24,7 +24,7 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: fuei-preview
-      - name: Prepare temporary Pages content
+      - name: Prepare Pages content
         env:
           MODE: ${{ inputs.mode }}
         run: python3 -I fuei-preview/prepare.py "$MODE"
