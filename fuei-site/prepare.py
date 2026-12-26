@@ -159,6 +159,59 @@ def add_print_proof():
             f'{BASE}meishi/11/pdf/' in doc, 'Invalid print reader')
     put(dest/'pdf/index.html', doc)
 
+def add_notebook():
+    # App shell only. Never copy the development or test directory into Pages.
+    src = HERE / 'notebook'
+    dest = SITE / 'app'
+    allow = {
+        'index.html', 'app.webmanifest', 'mark.svg', 'mark-192.png', 'mark-512.png', 'sw.js',
+        'diagram.png', 'report.ttf', 'inter.woff2', 'licenses.txt', 'Noto-license.txt', 'Inter-license.txt'
+    }
+    allow.update('sample/'+n+'.webp' for n in ('pump','rig','measure','hands','pool','rail','hoist','atelier','frame'))
+    doc = (src/'index.html').read_text(encoding='utf-8')
+    require('noindex,nofollow,noimageindex' in doc and '藤栄工業｜現場手帳' in doc, 'Invalid app metadata')
+    require("form-action 'none'" in doc and 'unsafe-eval' not in doc, 'App content policy missing')
+    manifest = json.loads((src/'app.webmanifest').read_text(encoding='utf-8'))
+    require(manifest['scope'] == './' and manifest['start_url'].startswith('./?'), 'Invalid app scope')
+    for ext in ['js', 'css']:
+        hits = [f.name for f in src.glob('work-*.'+ext) if re.fullmatch('work-[0-9a-f]{12}[.]'+ext,f.name)]
+        require(len(hits)==1 and './'+hits[0] in doc, 'Expected one hashed asset for '+ext)
+        allow.add(hits[0])
+    require(not src.is_symlink() and not any(f.is_symlink() for f in src.rglob('*')), 'No symlinks in the app')
+    require({str(f.relative_to(src)) for f in src.rglob('*') if f.is_file()} == allow, 'Unexpected app files')
+    for name in sorted(allow):
+        path = dest/name
+        path.parent.mkdir(parents=True,exist_ok=True)
+        shutil.copyfile(src/name,path)
+    put(dest/'index.html', doc.replace('</head>',f''' <meta property="og:url" content="{BASE}app/">
+ <meta property="og:image" content="{BASE}techo/cover.jpg">
+ <meta property="og:image:secure_url" content="{BASE}techo/cover.jpg">
+ <meta property="og:image:type" content="image/jpeg">
+ <meta property="og:image:width" content="1200">
+ <meta property="og:image:height" content="630">
+ <meta property="og:image:alt" content="藤栄工業　現場手帳">
+</head>'''))
+
+def add_guide():
+    # Only the reviewed guide, demonstration video and marked examples are public.
+    src = HERE / 'techo'
+    dest = SITE / 'techo'
+    allow = {
+        'index.html', 'guide.css', 'guide.js', 'guide.mp4', 'cover.jpg', 'screen.png',
+        'sample-quote.jpg', 'sample-report.jpg', 'sample-invoice.jpg'
+    }
+    require(not src.is_symlink() and all(f.is_file() and not f.is_symlink() for f in src.iterdir()),
+            'Unexpected directory or link in the notebook guide')
+    require({f.name for f in src.iterdir()} == allow, 'Unexpected files in the notebook guide')
+    doc = (src/'index.html').read_text(encoding='utf-8')
+    require('noindex,nofollow,noimageindex' in doc and f'property="og:url" content="{BASE}techo/"' in doc,
+            'Invalid notebook guide metadata')
+    require('href="../app/"' in doc and f'{BASE}techo/cover.jpg' in doc and "connect-src 'none'" in doc,
+            'Missing app link, artwork or guide content policy')
+    dest.mkdir(exist_ok=False)
+    for name in sorted(allow):
+        shutil.copyfile(src/name, dest/name)
+
 def prepare(mode):
     require(mode in {'publish','remove'}, 'Unknown publication mode')
     OUT.mkdir(exist_ok=False)
@@ -192,13 +245,15 @@ def prepare(mode):
     put(SITE/'share/index.html',materials)
     add_business_cards()
     add_print_proof()
+    add_notebook()
+    add_guide()
     put(OUT/'404.html',MISSING+f'<a style="color:#923428" href="{BASE}">藤栄工業のホームページへ</a></body></html>')
     put(OUT/'robots.txt',robots)
     put(SITE/'line/index.html',share_page(pages['']))
     for slug,doc in pages.items():
         put(SITE/'2'/slug/'index.html',moved(BASE+slug,doc))
     put(SITE/'2/fax/index.html',moved(BASE+'fax.pdf','<title>藤栄工業｜FAX相談用紙</title>'))
-    print('Ready: 5 public pages, XML sitemap, LINE sharing URL, 6 legacy addresses, 20 two-sided cards. No external frame.')
+    print('Ready: 5 public pages, XML sitemap, LINE sharing URL, 6 legacy addresses, 20 two-sided cards, local notebook and guide. No external frame.')
 
 if __name__=='__main__':
     prepare(sys.argv[1])

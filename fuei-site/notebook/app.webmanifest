@@ -1,0 +1,16 @@
+{
+ "id": "./",
+ "start_url": "./?start=1",
+ "scope": "./",
+ "lang": "ja",
+ "name": "藤栄工業 現場手帳",
+ "short_name": "現場手帳",
+ "description": "案件・作業写真・見積書・報告書・請求書を、この端末の中で管理します。",
+ "background_color": "#f5f7fa",
+ "theme_color": "#102841",
+ "display": "standalone",
+ "icons": [
+  {"src":"./mark-192.png","type":"image/png","sizes":"192x192"},
+  {"src":"./mark-512.png","type":"image/png","sizes":"512x512"}
+ ]
+}
