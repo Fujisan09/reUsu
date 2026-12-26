@@ -1,11 +1,13 @@
 const scope = self.registration.scope
 const door = new URL(scope).pathname.endsWith('/techo/')
 const prefix = 'fuei-tech-record-' + new URL(scope).pathname + '-'
-const name = prefix + '52b94eefb193'
-const assets = ["Inter-license.txt","Noto-license.txt","app.webmanifest","diagram.png","inter.woff2","mark-192.png","mark-512.png","mark.svg","report.ttf","sample/atelier.webp","sample/frame.webp","sample/hands.webp","sample/hoist.webp","sample/measure.webp","sample/pool.webp","sample/pump.webp","sample/rail.webp","sample/rig.webp","ocr/worker.min.js","ocr/tesseract-core-lstm.wasm.js","ocr/jpn.traineddata","licenses.txt","work-6c88a0b70d90.js","work-3f8ac7110c53.css","index.html"].map(
+const name = prefix + 'dcce484cf2f4'
+const assets = ["Inter-license.txt","Noto-license.txt","app.webmanifest","diagram.png","inter.woff2","mark-192.png","mark-512.png","mark.svg","report.ttf","sample/atelier.webp","sample/frame.webp","sample/hands.webp","sample/hoist.webp","sample/measure.webp","sample/pool.webp","sample/pump.webp","sample/rail.webp","sample/rig.webp","ocr/worker.min.js","ocr/tesseract-core-lstm.wasm.js","ocr/jpn.traineddata","vision/reader-v1.js","licenses.txt","work-76af0a182413.js","work-ee29a3f90a99.css","index.html"].map(
   (p) =>
     new URL(
-      door && !['index.html', 'app.webmanifest', 'ocr/worker.min.js'].includes(p) ? '../app/' + p : p,
+      door && !['index.html', 'app.webmanifest', 'ocr/worker.min.js', 'vision/reader-v1.js'].includes(p)
+        ? '../app/' + p
+        : p,
       scope
     ).href
 )

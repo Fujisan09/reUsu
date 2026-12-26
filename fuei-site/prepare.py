@@ -167,6 +167,7 @@ def add_notebook():
         'index.html', 'app.webmanifest', 'mark.svg', 'mark-192.png', 'mark-512.png', 'sw.js',
         'diagram.png', 'report.ttf', 'inter.woff2', 'licenses.txt', 'Noto-license.txt', 'Inter-license.txt'
     }
+    allow.update('vision/'+n for n in ('reader-v1.js','tinyclip-fuei-v1.onnx','ort-v1.24.3.wasm','notice.txt'))
     allow.update(('ocr/worker.min.js','ocr/tesseract-core-lstm.wasm.js','ocr/jpn.traineddata'))
     allow.update('sample/'+n+'.webp' for n in ('pump','rig','measure','hands','pool','rail','hoist','atelier','frame'))
     doc = (src/'index.html').read_text(encoding='utf-8')
@@ -200,6 +201,7 @@ def add_guide():
     allow = {
         'index.html', 'guide.css', 'guide.js', 'guide.mp4', 'team.mp4', 'cost.mp4', 'cover.jpg', 'screen.png',
         'sample-quote.jpg', 'sample-report.jpg', 'sample-invoice.jpg',
+        'photo.html', 'photo.css', 'photo-card.jpg', 'photo.mp4', 'sample-photos.jpg', 'sample-photos.pdf',
         'reply.html', 'reply.js', 'reply.css', 'sample.html', 'sample-order.jpg', 'sample-order.pdf'
     }
     allow.update(f'steps/{i:02}.webp' for i in range(1, 21))
@@ -223,15 +225,22 @@ def add_guide():
     landing=landing.replace('href="../app/app.webmanifest"','href="./app.webmanifest"')
     require('src="../app/work-' in landing and 'work-' in landing and '<video' not in landing,'Invalid app entry point')
     put(dest/'index.html',landing)
+    # This extra entry is uncached by the previous service worker. Its first
+    # navigation reaches the new photo UI even on an already installed phone.
+    put(dest/'photo-start.html',landing)
     manifest=json.loads((app/'app.webmanifest').read_text(encoding='utf-8'))
     for icon in manifest['icons']:
         icon['src']='../app/'+icon['src'].removeprefix('./')
     put(dest/'app.webmanifest',json.dumps(manifest,ensure_ascii=False,indent=2))
     (dest/'ocr').mkdir()
-    for file in ('sw.js','ocr/worker.min.js'):
+    (dest/'vision').mkdir()
+    for file in ('sw.js','ocr/worker.min.js','vision/reader-v1.js'):
         shutil.copyfile(app/file,dest/file)
     sample=(dest/'sample.html').read_text(encoding='utf-8')
     require('noindex,nofollow' in sample and 'reply.html#trial' in sample and (dest/'sample-order.pdf').read_bytes().startswith(b'%PDF-'), 'Invalid sample order')
+    guide=(dest/'photo.html').read_text(encoding='utf-8')
+    require('noindex,nofollow,noimageindex' in guide and 'href="./photo-start.html#photo-trial"' in guide and 'href="./photo-start.html#photo"' in guide and f'{BASE}techo/photo-card.jpg' in guide and "connect-src 'none'" in guide,'Invalid photo trial page')
+    require((dest/'sample-photos.pdf').read_bytes().startswith(b'%PDF-'),'Invalid photo example')
     reply=(dest/'reply.html').read_text(encoding='utf-8')
     require("connect-src 'none'" in reply and 'noindex,nofollow' in reply and 'reply.js' in reply, 'Invalid response page')
 
