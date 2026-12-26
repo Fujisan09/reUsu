@@ -201,6 +201,7 @@ def add_guide():
     allow = {
         'index.html', 'guide.css', 'guide.js', 'guide.mp4', 'team.mp4', 'cost.mp4', 'cover.jpg', 'screen.png',
         'sample-quote.jpg', 'sample-report.jpg', 'sample-invoice.jpg',
+        'line.html', 'line.css', 'line.js', 'line-card.jpg',
         'photo.html', 'photo.css', 'photo-card.jpg', 'photo.mp4', 'sample-photos.jpg', 'sample-photos.pdf',
         'reply.html', 'reply.js', 'reply.css', 'sample.html', 'sample-order.jpg', 'sample-order.pdf'
     }
@@ -228,6 +229,7 @@ def add_guide():
     # This extra entry is uncached by the previous service worker. Its first
     # navigation reaches the new photo UI even on an already installed phone.
     put(dest/'photo-start.html',landing)
+    put(dest/'line-start.html',landing)
     manifest=json.loads((app/'app.webmanifest').read_text(encoding='utf-8'))
     for icon in manifest['icons']:
         icon['src']='../app/'+icon['src'].removeprefix('./')
@@ -238,6 +240,8 @@ def add_guide():
         shutil.copyfile(app/file,dest/file)
     sample=(dest/'sample.html').read_text(encoding='utf-8')
     require('noindex,nofollow' in sample and 'reply.html#trial' in sample and (dest/'sample-order.pdf').read_bytes().startswith(b'%PDF-'), 'Invalid sample order')
+    intro=(dest/'line.html').read_text(encoding='utf-8')
+    require('noindex,nofollow,noimageindex' in intro and 'href="./line-start.html#line-trial"' in intro and 'href="./line-start.html#photo"' in intro and f'{BASE}techo/line-card.jpg' in intro and "connect-src 'none'" in intro and '<form' not in intro, 'Invalid group guide')
     guide=(dest/'photo.html').read_text(encoding='utf-8')
     require('noindex,nofollow,noimageindex' in guide and 'href="./photo-start.html#photo-trial"' in guide and 'href="./photo-start.html#photo"' in guide and f'{BASE}techo/photo-card.jpg' in guide and "connect-src 'none'" in guide,'Invalid photo trial page')
     require((dest/'sample-photos.pdf').read_bytes().startswith(b'%PDF-'),'Invalid photo example')

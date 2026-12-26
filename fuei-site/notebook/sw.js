@@ -1,8 +1,8 @@
 const scope = self.registration.scope
 const door = new URL(scope).pathname.endsWith('/techo/')
 const prefix = 'fuei-tech-record-' + new URL(scope).pathname + '-'
-const name = prefix + 'dcce484cf2f4'
-const assets = ["Inter-license.txt","Noto-license.txt","app.webmanifest","diagram.png","inter.woff2","mark-192.png","mark-512.png","mark.svg","report.ttf","sample/atelier.webp","sample/frame.webp","sample/hands.webp","sample/hoist.webp","sample/measure.webp","sample/pool.webp","sample/pump.webp","sample/rail.webp","sample/rig.webp","ocr/worker.min.js","ocr/tesseract-core-lstm.wasm.js","ocr/jpn.traineddata","vision/reader-v1.js","licenses.txt","work-76af0a182413.js","work-ee29a3f90a99.css","index.html"].map(
+const name = prefix + '7b69754f0a3f'
+const assets = ["Inter-license.txt","Noto-license.txt","app.webmanifest","diagram.png","inter.woff2","mark-192.png","mark-512.png","mark.svg","report.ttf","sample/atelier.webp","sample/frame.webp","sample/hands.webp","sample/hoist.webp","sample/measure.webp","sample/pool.webp","sample/pump.webp","sample/rail.webp","sample/rig.webp","ocr/worker.min.js","ocr/tesseract-core-lstm.wasm.js","ocr/jpn.traineddata","vision/reader-v1.js","licenses.txt","work-fb6350e0466c.js","work-a0706cdbdd46.css","index.html"].map(
   (p) =>
     new URL(
       door && !['index.html', 'app.webmanifest', 'ocr/worker.min.js', 'vision/reader-v1.js'].includes(p)

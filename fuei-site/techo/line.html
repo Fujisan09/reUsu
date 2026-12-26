@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LINEで現場写真を集める｜藤栄工業 現場手帳</title>
+<meta name="description" content="LINEに届いた写真をスマホに保存し、現場手帳で日報・写真入り作業報告書を作る方法。2つの現場を使った受信の練習もできます。">
+<meta name="robots" content="noindex,nofollow,noimageindex,nosnippet">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#102941">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="LINEで現場写真を集める｜藤栄工業 現場手帳">
+<meta property="og:description" content="スマホに保存した写真から日報と報告書を作る。実際の案件に残らない受信の練習もできます。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fujisan09.github.io/reUsu/fuei/techo/line.html">
+<meta property="og:image" content="https://fujisan09.github.io/reUsu/fuei/techo/line-card.jpg">
+<meta property="og:image:secure_url" content="https://fujisan09.github.io/reUsu/fuei/techo/line-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="藤栄工業 現場手帳　LINEで集めた現場写真から日報と報告書を作る">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://fujisan09.github.io/reUsu/fuei/techo/line-card.jpg">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'">
+<link rel="icon" href="../app/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../app/mark-192.png">
+<link rel="stylesheet" href="line.css">
+<script src="line.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+ <a class="brand" href="./"><img src="../app/mark.svg" alt="" width="31" height="31">藤栄工業<span>現場手帳</span></a>
+ <a class="open" href="./">手帳を開く <span aria-hidden="true">↗</span></a>
+</div></header>
+<main>
+ <section class="top">
+  <div class="wrap hero">
+   <div class="intro">
+    <div class="jump"><p class="label">今のスマホで使う</p><a href="#try">受信の練習 <span aria-hidden="true">↓</span></a></div>
+    <h1>LINEに届いた写真を、<br>現場の報告書に。</h1>
+    <p class="lead">スマホに保存した写真を手帳で選択。<br>日報と写真入りのPDF・Excelを作れます。</p>
+   </div>
+   <div class="visual" role="group" aria-label="ポンプ整備での報告例">
+    <div class="strip" aria-hidden="true">
+     <figure><img src="../app/sample/pump.webp" alt="" width="220" height="146"><figcaption>分解</figcaption></figure>
+     <figure><img src="../app/sample/measure.webp" alt="" width="220" height="146"><figcaption>計測</figcaption></figure>
+     <figure><img src="../app/sample/hands.webp" alt="" width="220" height="146"><figcaption>点検</figcaption></figure>
+    </div>
+    <div class="paper"><img src="./sample-photos.jpg" width="1069" height="1510" alt="分解・計測・点検の写真3枚が入った作業報告書の見本"></div>
+   </div>
+   <div class="go">
+    <a class="btn primary" href="./line-start.html#photo">写真で報告を始める<span aria-hidden="true">→</span></a>
+    <p class="below">ログイン不要。公式アカウントも不要です。</p>
+    <div class="quick"><a href="./photo.html#movie"><span aria-hidden="true">▶</span> 36秒で見る</a><a href="./sample-photos.pdf">見本PDFを開く <span aria-hidden="true">↗</span></a></div>
+   </div>
+  </div>
+ </section>
+ <div class="wrap">
+  <section class="now" aria-labelledby="current">
+   <div class="sectionTitle"><h2 id="current">写真が届いたら</h2><span>スマホに保存</span></div>
+   <ol class="steps">
+    <li><h3>LINEで写真を保存</h3><p>トークで写真を開き、保存ボタンを押します。今回の現場の写真だけ選んでください。</p></li>
+    <li><h3>手帳で案件を選ぶ</h3><p>いつも使う手帳で「写真で報告」を押し、案件を選んで「スマホから選ぶ」へ。一度に20枚まで取り込めます。</p></li>
+    <li><h3>日付と工程を確認</h3><p>「AIで仕分け」で候補を確認。撮影日が消えていたら作業日に直し、宛先を見て「保存してPDFを確認」を押します。</p></li>
+   </ol>
+   <details class="message">
+    <summary>職人さんに写真をお願いする文面</summary>
+    <p>トークに貼り付け、必要な箇所を直してから送ってください。</p>
+    <blockquote id="ask">お疲れさまです。作業報告に使うので、作業前、作業中のポイント、作業後の全体が分かる写真を、作業日と一緒にこのトークへお願いします。
+安全な場所から、撮影・共有の許可がある範囲で大丈夫です。顔、施設名、図面の写り込みにご注意ください。</blockquote>
+    <button class="copy" data-copy="ask" type="button" hidden>お願い文をコピー</button>
+    <p role="status" class="response"></p>
+    <p>手帳の「写真で報告」で案件を選び、写真を追加する前に「職人さんに写真をお願いする」を押すと、仕事内容に合った文面が出ます。</p>
+   </details>
+   <details>
+    <summary>いつもの案件が表示されないとき</summary>
+    <p>LINEの中、Safari、Chrome、ホーム画面のアイコンで保存場所が分かれることがあります。すでに案件があるときは、いつもの開き方で手帳を開いてください。データを消したり、同じ案件を作り直したりする必要はありません。</p>
+   </details>
+   <details>
+    <summary>写真の保存先とAIの通信について</summary>
+    <p>手帳の写真や帳票は、この端末のブラウザに保存します。個人のLINEトークを読んだり、外部のAIに写真を送ったりしません。AIを初めて使うときは約21MBの読み込みがあります。手動で工程を選ぶこともできます。</p>
+   </details>
+  </section>
+ </div>
+ <section class="trial" id="try" aria-labelledby="practice">
+  <div class="wrap split">
+   <div>
+    <p class="label light">自動受信の見本</p>
+    <h2 id="practice">現場ごとに届く様子を<br>試してみる</h2>
+    <p>2つの現場を使って、写真の取り込みから送信取消の確認、報告書づくりまで練習できます。</p>
+   </div>
+   <div class="trialActions">
+    <div class="groups" aria-hidden="true">
+     <div><img src="../app/sample/pump.webp" alt="" width="60" height="60"><b>循環ポンプ分解整備</b><span>新着 3枚</span></div>
+     <div><img src="../app/sample/frame.webp" alt="" width="60" height="60"><b>ポンプ架台製作・取付</b><span>新着 2枚</span></div>
+    </div>
+    <a href="./line-start.html#line-trial" class="btn pale">受信を練習する<span aria-hidden="true">→</span></a>
+    <p class="below">練習ではLINEと通信しません。実際の案件にも残りません。</p>
+   </div>
+  </div>
+ </section>
+ <section class="wrap setup" id="later" aria-labelledby="later-title">
+  <div class="sectionTitle"><h2 id="later-title">自動受信の準備</h2><span class="hold">本番は未接続</span></div>
+  <p>準備が整うまでは、今までどおりスマホに保存して使えます。グループからの自動受信には、藤栄工業が管理するLINE公式アカウントと専用の受信サーバーが必要です。</p>
+  <div class="check">
+    <h3>公式アカウントの確認</h3>
+    <p>分かっている状況を選ぶと、次の手順を確認できます。</p>
+    <div class="choices" role="group" aria-label="公式アカウントの状況" hidden>
+     <button type="button" aria-pressed="true" aria-controls="unknown" data-option="unknown">分からない</button>
+     <button type="button" aria-pressed="false" aria-controls="exists" data-option="exists">すでにある</button>
+     <button type="button" aria-pressed="false" aria-controls="none" data-option="none">未開設を確認</button>
+    </div>
+    <div aria-live="polite">
+     <div id="unknown" class="next">
+      <h4>まず、管理画面の一覧を見る</h4>
+      <p>会社の管理に使っているIDで「LINE Official Account Manager」を開き、「藤栄工業」が一覧にあるか確認します。ここから先はLINE側のログインが必要です。</p>
+      <a class="out" href="https://manager.line.biz/" rel="noopener noreferrer" target="_blank">LINEの管理画面を開く <span aria-hidden="true">↗</span></a>
+      <p>一覧にない場合も、別のIDや以前の担当者が管理している可能性があります。分からなければ新規作成は保留で大丈夫です。</p>
+     </div>
+     <div id="exists" class="next">
+      <h4>すでにある場合は、管理者を確認</h4>
+      <p>会社名だけで判断せず、管理者と公式アカウントのIDを確認します。既存の予約・問い合わせ窓口と連携している場合は、現在の受信先を変更せず管理者に相談してください。</p>
+      <a class="out" href="https://www.lycbiz.com/jp/manual/OfficialAccountManager/account-settings_messaging_api/" rel="noopener noreferrer" target="_blank">管理者用の設定手順を見る <span aria-hidden="true">↗</span></a>
+     </div>
+     <div id="none" class="next">
+      <h4>未開設なら、会社で管理できるIDを用意</h4>
+      <p>自動受信を始めるときに、会社の管理者が開設します。表示名の候補は「藤栄工業 現場写真」です。アカウントを作っただけでは写真は取り込まれません。</p>
+      <a class="out" href="https://developers.line.biz/ja/docs/messaging-api/getting-started/" rel="noopener noreferrer" target="_blank">LINE公式の開設手順を見る <span aria-hidden="true">↗</span></a>
+     </div>
+    </div>
+    <p class="private">このページにID・パスワード・認証番号を入力する必要はありません。</p>
+  </div>
+  <details>
+   <summary>設定を担当する方へ</summary>
+   <ol>
+    <li>管理者がWeb版の管理画面で「設定」→「Messaging API」を確認します。管理元となるプロバイダーは後から変更できないため、選択前に社内で確認してください。</li>
+    <li>管理担当者がHTTPSの受信サーバーと手帳の接続先を準備します。既存のWebhookがあれば上書きせず、担当者に確認します。秘密のキーはサーバーだけに保管します。</li>
+    <li>管理者がLINE Developersでグループ参加を許可し、Webhookの検証・利用・再送を設定します。グループに参加できる公式アカウントは同時に1つです。</li>
+    <li>手帳に連携機能が追加されたら、「写真で報告」から本人のスマホ1台を登録。端末の設定番号は本人専用です。グループには送らないでください。</li>
+    <li>許可を得たテスト専用グループで、案件をつなぐ、画像2枚の受信、1枚の送信取消、保存、連携解除までを試してから、本番を始めます。</li>
+   </ol>
+   <a class="out" href="https://developers.line.biz/ja/docs/messaging-api/group-chats/" rel="noopener noreferrer" target="_blank">グループ参加の公式仕様 <span aria-hidden="true">↗</span></a>
+  </details>
+  <details class="message">
+   <summary>グループに招待する前の確認文</summary>
+   <p>取引先と参加者全員の了承を得てから、現場専用のグループで使います。撮影が禁止されている現場では使わないでください。</p>
+   <blockquote id="agree">作業報告のため、この現場のグループに藤栄工業のLINE公式アカウントを招待してもよいでしょうか。
+参加後はトークの投稿が受信サーバーに届きます。手帳の受信機は通常の会話を記録しません。連携後に投稿された写真はすべて受信対象になり、最長24時間、取り込み待ちになります。
+取り込んだ写真は代表のスマホで管理し、日報や取引先への報告書に使用します。保存後はLINEで送信取消をしても手帳の写真は残ります。削除が必要なときは代表へご連絡ください。外部への公開は別途確認します。
+了承いただけるか、招待前にお知らせください。</blockquote>
+   <button class="copy" data-copy="agree" type="button" hidden>確認文をコピー</button>
+   <p role="status" class="response"></p>
+  </details>
+  <details>
+   <summary>本番の受け取り方と止め方</summary>
+   <p>現場ごとに専用グループを作り、了承を得てから公式アカウントを招待します。案件の連携画面で発行した「手帳連携」で始まる文だけを、登録した本人がそのグループに送ります。</p>
+   <p>連携後、そのグループの新しい画像メッセージが自動で取り込み待ちになります。手帳の「写真で報告」を開き、新着のある案件を選びます。個人トーク・アルバム・動画・過去の投稿は対象外です。</p>
+   <p>画像は取り込む際に受信サーバーを経由します。受信機は画像をファイル保存せず、待機情報を送信から最長24時間保持します。LINE側の事情で早く取得できなくなることがあります。</p>
+   <p>終了時は手帳で連携を解除するか、登録した本人がグループに「手帳解除」と送ります。グループから公式アカウントも退出させてください。保存済みの写真と書類は残ります。</p>
+  </details>
+  <a class="btn primary last" href="./line-start.html#photo">写真で報告を始める<span aria-hidden="true">→</span></a>
+ </section>
+</main>
+<footer><div class="wrap bar"><a href="./">藤栄工業　現場手帳</a><a href="help.html">手帳の使い方</a></div></footer>
+</body>
+</html>
