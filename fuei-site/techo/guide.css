@@ -248,3 +248,9 @@ dialog::backdrop{background:rgba(4,16,31,.92)}
 .short-link.trial{margin:14px 0 18px}
 .short-link.trial>svg{margin-left:auto;flex-shrink:0}
 .short-link.trial .clip-play{background:#e3f7f1;color:#007259}
+@media(max-width:374px),(max-height:630px){
+  #sharebox{width:min(calc(100vw - 16px),475px);max-height:calc(100dvh - 16px - env(safe-area-inset-bottom) - env(safe-area-inset-top))}
+  .share-body{padding:8px 12px 12px}
+  .share-body textarea{padding:9px 8px;line-height:1.45;margin-top:8px}
+  .share-body .btn{margin-top:8px;min-height:48px}
+}

@@ -24,7 +24,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'">
 <link rel="icon" href="../app/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../app/mark-192.png">
-<link rel="stylesheet" href="guide.css?v=3">
+<link rel="stylesheet" href="guide.css?v=4">
 <script src="guide.js?v=3" defer></script>
 </head>
 <body>
@@ -107,8 +107,8 @@
  <details><summary>完了や相談の返事を受け取る</summary><p>受け取った人は依頼書の緑のボタンか紙のQRコードから返事を選びます。続いてLINEで依頼主を選び、トークで送信してください。完了写真は同じトークに続けて送れます。</p><p>依頼主は届いたリンクを開き、送信者と依頼番号が合っていることを確認してから記録します。見つからない場合は、返信文をコピーして、いつもの手帳の「仕事の依頼」→「LINEの返信を貼り付ける」へ。電話や普通のLINEの返事は、依頼を開いて「返事を記録」を押します。</p><p>届いた作業後の写真は、LINEからスマホに保存して、完了した依頼の「届いた写真を案件に残す」から選びます。元の依頼書は変わりません。</p></details>
  <details><summary>領収書を撮って経費にする</summary><p>「領収書を撮る」で1枚ずつ撮影。または「写真を選ぶ」で取り込みます。端末で読み取った店名・日付・税込合計と写真を見比べ、違っていれば直して保存します。手入力でも残せます。紙の原本・電子データは保管してください。</p><p>すでに作業記録に入れた金額なら、同じ案件を選んで「作業記録に入力済み」にチェックします。同じ経費が二重に足されません。</p></details>
  <details><summary>月給・応援の日当を記録する</summary><p>下の「経費」から、従業員は「給与」、外注として依頼した人は「応援費」を選びます。給与は基本給と手当、確認済みの控除額を入力します。応援費は日当と人工で計算します。半日なら0.5人工です。</p><p>「確認して記録する」で明細が残ります。振込後は明細を開き、支払済みにして日付を入れます。事業主の生活費は「引出し」から記録します。</p></details>
- <details><summary>税理士さんに渡す表と領収書を用意する</summary><p>「経費」→「税理士用」で年間か月間を選び、「表と領収書をまとめる」を押します。「ZIPを保存」で保存し、中身を確認してから税理士さんと決めた方法で渡してください。</p><p>表はExcelで開けるCSVです。給与や支払先を含み、ZIPにパスワードはありません。申告や税額計算は行いません。</p></details>
- <details><summary>書類をPDFにしてコンビニで印刷する</summary><p>書類の「コンビニ印刷」で「印刷用PDFを保存」を選びます。セブン‐イレブンは「かんたんnetprint」、ファミリーマート・ローソンは「ネットワークプリント」などで、普通紙・A4を選びます。印刷サービスへの登録はご自身で行います。</p></details>
+ <details><summary>税理士さんに渡す表と領収書を用意する</summary><p>「経費」→「税理士用」で年間か月間を選び、「表と領収書をまとめる」を押します。「ZIPを保存」で保存し、中身を確認してから税理士さんと決めた方法で渡してください。</p><p>表はExcelで開けるCSVです。分かれている場合は全冊渡します。給与や支払先も含み、ZIPにパスワードはありません。原本も保管してください。手帳は申告や税額計算を行いません。</p></details>
+ <details><summary>書類をPDFにしてコンビニで印刷する</summary><p>領収書を印刷するときは「経費」→「税理士用」→「領収書の写真をPDFにする」を押します。A4に2枚ずつ並べるか、大きく1枚ずつ印刷できます。1つのPDFに入る写真は16枚までです。</p><p>書類の「コンビニ印刷」で「印刷用PDFを保存」を選びます。セブン‐イレブンは「かんたんnetprint」、ファミリーマート・ローソンは「ネットワークプリント」などで、普通紙・A4を選びます。印刷サービスへの登録はご自身で行います。</p></details>
  <details><summary>見本で練習する</summary><p>手帳の「使い方」から「見本で練習する」を押します。「見本を閉じる」で自分の案件に戻ります。「案件を追加」は実際の登録です。</p></details>
  <details><summary>見積書・報告書・請求書をLINEで渡す</summary><p>「仕上がりを確認」から「LINEで書類を渡す」を開きます。スマホの共有先でLINEを選ぶか、PDFや画像を保存してトークに添付してください。手帳のURLだけでは記録は共有されません。</p></details>
  <details><summary>前の機械や部品を探す</summary><p>「整備記録」に型式、品番、現場名、写真の説明を入力します。見本では「6205ZZ」で検索できます。機械に刻まれた品番は、写真の説明にも残してください。</p></details>
@@ -141,11 +141,12 @@
  <div class="share-body">
   <div class="viewer-bar"><h2 id="share-title">手帳を送る</h2><button type="button" class="dismiss" aria-label="閉じる" data-close><svg aria-hidden="true"><use href="#close"/></svg></button></div>
   <p>受け取った人の案件一覧が開きます。送る側の記録は含まれません。</p>
-  <textarea id="text" aria-label="LINEで送る内容" readonly rows="7">達也へ　藤栄工業の現場手帳を更新したよ。
-「仕事の依頼」で職人さんに渡すPDFが作れるよ。領収書は撮って確認、月給や応援費は下の「経費」から。税理士さんに渡す表と領収書もまとめられるよ。
-ログイン不要。入力はスマホに自動保存されるから、いつも同じ開き方で使ってね。
+  <textarea id="text" aria-label="LINEで送る内容" readonly rows="10">達也へ　現場手帳を更新したよ。
+「仕事の依頼」でPDFを作って、職人さんにLINEで送れるよ。
+領収書の撮影、月給・応援費、税理士用の資料は「経費」から。
+ログイン不要で自動保存。いつも同じスマホで同じように開いてね。
 https://fujisan09.github.io/reUsu/fuei/techo/</textarea>
-  <a id="share-line" class="btn send-line" href="https://line.me/R/share?text=%E9%81%94%E4%B9%9F%E3%81%B8%E3%80%80%E8%97%A4%E6%A0%84%E5%B7%A5%E6%A5%AD%E3%81%AE%E7%8F%BE%E5%A0%B4%E6%89%8B%E5%B8%B3%E3%82%92%E6%9B%B4%E6%96%B0%E3%81%97%E3%81%9F%E3%82%88%E3%80%82%0A%E3%80%8C%E4%BB%95%E4%BA%8B%E3%81%AE%E4%BE%9D%E9%A0%BC%E3%80%8D%E3%81%A7%E8%81%B7%E4%BA%BA%E3%81%95%E3%82%93%E3%81%AB%E6%B8%A1%E3%81%99PDF%E3%81%8C%E4%BD%9C%E3%82%8C%E3%82%8B%E3%82%88%E3%80%82%E9%A0%98%E5%8F%8E%E6%9B%B8%E3%81%AF%E6%92%AE%E3%81%A3%E3%81%A6%E7%A2%BA%E8%AA%8D%E3%80%81%E6%9C%88%E7%B5%A6%E3%82%84%E5%BF%9C%E6%8F%B4%E8%B2%BB%E3%81%AF%E4%B8%8B%E3%81%AE%E3%80%8C%E7%B5%8C%E8%B2%BB%E3%80%8D%E3%81%8B%E3%82%89%E3%80%82%E7%A8%8E%E7%90%86%E5%A3%AB%E3%81%95%E3%82%93%E3%81%AB%E6%B8%A1%E3%81%99%E8%A1%A8%E3%81%A8%E9%A0%98%E5%8F%8E%E6%9B%B8%E3%82%82%E3%81%BE%E3%81%A8%E3%82%81%E3%82%89%E3%82%8C%E3%82%8B%E3%82%88%E3%80%82%0A%E3%83%AD%E3%82%B0%E3%82%A4%E3%83%B3%E4%B8%8D%E8%A6%81%E3%80%82%E5%85%A5%E5%8A%9B%E3%81%AF%E3%82%B9%E3%83%9E%E3%83%9B%E3%81%AB%E8%87%AA%E5%8B%95%E4%BF%9D%E5%AD%98%E3%81%95%E3%82%8C%E3%82%8B%E3%81%8B%E3%82%89%E3%80%81%E3%81%84%E3%81%A4%E3%82%82%E5%90%8C%E3%81%98%E9%96%8B%E3%81%8D%E6%96%B9%E3%81%A7%E4%BD%BF%E3%81%A3%E3%81%A6%E3%81%AD%E3%80%82%0Ahttps%3A%2F%2Ffujisan09.github.io%2FreUsu%2Ffuei%2Ftecho%2F"><svg aria-hidden="true"><use href="#message"/></svg>LINEで送信先を選ぶ</a>
+  <a id="share-line" class="btn send-line" href="https://line.me/R/share?text=%E9%81%94%E4%B9%9F%E3%81%B8%E3%80%80%E7%8F%BE%E5%A0%B4%E6%89%8B%E5%B8%B3%E3%82%92%E6%9B%B4%E6%96%B0%E3%81%97%E3%81%9F%E3%82%88%E3%80%82%0A%E3%80%8C%E4%BB%95%E4%BA%8B%E3%81%AE%E4%BE%9D%E9%A0%BC%E3%80%8D%E3%81%A7PDF%E3%82%92%E4%BD%9C%E3%81%A3%E3%81%A6%E3%80%81%E8%81%B7%E4%BA%BA%E3%81%95%E3%82%93%E3%81%ABLINE%E3%81%A7%E9%80%81%E3%82%8C%E3%82%8B%E3%82%88%E3%80%82%0A%E9%A0%98%E5%8F%8E%E6%9B%B8%E3%81%AE%E6%92%AE%E5%BD%B1%E3%80%81%E6%9C%88%E7%B5%A6%E3%83%BB%E5%BF%9C%E6%8F%B4%E8%B2%BB%E3%80%81%E7%A8%8E%E7%90%86%E5%A3%AB%E7%94%A8%E3%81%AE%E8%B3%87%E6%96%99%E3%81%AF%E3%80%8C%E7%B5%8C%E8%B2%BB%E3%80%8D%E3%81%8B%E3%82%89%E3%80%82%0A%E3%83%AD%E3%82%B0%E3%82%A4%E3%83%B3%E4%B8%8D%E8%A6%81%E3%81%A7%E8%87%AA%E5%8B%95%E4%BF%9D%E5%AD%98%E3%80%82%E3%81%84%E3%81%A4%E3%82%82%E5%90%8C%E3%81%98%E3%82%B9%E3%83%9E%E3%83%9B%E3%81%A7%E5%90%8C%E3%81%98%E3%82%88%E3%81%86%E3%81%AB%E9%96%8B%E3%81%84%E3%81%A6%E3%81%AD%E3%80%82%0Ahttps%3A%2F%2Ffujisan09.github.io%2FreUsu%2Ffuei%2Ftecho%2F"><svg aria-hidden="true"><use href="#message"/></svg>LINEで送信先を選ぶ</a>
   <button class="btn copy-btn" type="button" id="copy"><svg aria-hidden="true"><use href="#copy-icon"/></svg>文面とリンクをコピー</button>
   <p role="status" id="result"></p>
  </div>
