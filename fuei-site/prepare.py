@@ -167,6 +167,7 @@ def add_notebook():
         'index.html', 'app.webmanifest', 'mark.svg', 'mark-192.png', 'mark-512.png', 'sw.js',
         'diagram.png', 'report.ttf', 'inter.woff2', 'licenses.txt', 'Noto-license.txt', 'Inter-license.txt'
     }
+    allow.update(('ocr/worker.min.js','ocr/tesseract-core-lstm.wasm.js','ocr/jpn.traineddata'))
     allow.update('sample/'+n+'.webp' for n in ('pump','rig','measure','hands','pool','rail','hoist','atelier','frame'))
     doc = (src/'index.html').read_text(encoding='utf-8')
     require('noindex,nofollow,noimageindex' in doc and '藤栄工業｜現場手帳' in doc, 'Invalid app metadata')
@@ -197,8 +198,9 @@ def add_guide():
     src = HERE / 'techo'
     dest = SITE / 'techo'
     allow = {
-        'index.html', 'guide.css', 'guide.js', 'guide.mp4', 'cover.jpg', 'screen.png',
-        'sample-quote.jpg', 'sample-report.jpg', 'sample-invoice.jpg'
+        'index.html', 'guide.css', 'guide.js', 'guide.mp4', 'team.mp4', 'cost.mp4', 'cover.jpg', 'screen.png',
+        'sample-quote.jpg', 'sample-report.jpg', 'sample-invoice.jpg',
+        'reply.html', 'reply.js', 'reply.css', 'sample.html', 'sample-order.jpg', 'sample-order.pdf'
     }
     allow.update(f'steps/{i:02}.webp' for i in range(1, 21))
     require(not src.is_symlink() and not any(f.is_symlink() for f in src.rglob('*')),
@@ -206,13 +208,32 @@ def add_guide():
     require({str(f.relative_to(src)) for f in src.rglob('*') if f.is_file()} == allow,
             'Unexpected files in the notebook guide')
     doc = (src/'index.html').read_text(encoding='utf-8')
-    require('noindex,nofollow,noimageindex' in doc and f'property="og:url" content="{BASE}techo/"' in doc,
+    require('noindex,nofollow,noimageindex' in doc and f'property="og:url" content="{BASE}techo/help.html"' in doc,
             'Invalid notebook guide metadata')
-    require('href="../app/"' in doc and f'{BASE}techo/cover.jpg' in doc and "connect-src 'none'" in doc,
+    require('href="./"' in doc and f'{BASE}techo/cover.jpg' in doc and "connect-src 'none'" in doc,
             'Missing app link, artwork or guide content policy')
     (dest/'steps').mkdir(parents=True, exist_ok=False)
     for name in sorted(allow):
-        shutil.copyfile(src/name, dest/name)
+        shutil.copyfile(src/name, dest/('help.html' if name=='index.html' else name))
+    # Both old bookmarks open the notebook directly. The video is only loaded from Help.
+    app=SITE/'app'
+    landing=(app/'index.html').read_text(encoding='utf-8')
+    landing=landing.replace(f'content="{BASE}app/"',f'content="{BASE}techo/"')
+    landing=landing.replace('src="./','src="../app/').replace('href="./','href="../app/')
+    landing=landing.replace('href="../app/app.webmanifest"','href="./app.webmanifest"')
+    require('src="../app/work-' in landing and 'work-' in landing and '<video' not in landing,'Invalid app entry point')
+    put(dest/'index.html',landing)
+    manifest=json.loads((app/'app.webmanifest').read_text(encoding='utf-8'))
+    for icon in manifest['icons']:
+        icon['src']='../app/'+icon['src'].removeprefix('./')
+    put(dest/'app.webmanifest',json.dumps(manifest,ensure_ascii=False,indent=2))
+    (dest/'ocr').mkdir()
+    for file in ('sw.js','ocr/worker.min.js'):
+        shutil.copyfile(app/file,dest/file)
+    sample=(dest/'sample.html').read_text(encoding='utf-8')
+    require('noindex,nofollow' in sample and 'reply.html#trial' in sample and (dest/'sample-order.pdf').read_bytes().startswith(b'%PDF-'), 'Invalid sample order')
+    reply=(dest/'reply.html').read_text(encoding='utf-8')
+    require("connect-src 'none'" in reply and 'noindex,nofollow' in reply and 'reply.js' in reply, 'Invalid response page')
 
 def prepare(mode):
     require(mode in {'publish','remove'}, 'Unknown publication mode')

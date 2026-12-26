@@ -5,7 +5,7 @@
  "lang": "ja",
  "name": "藤栄工業 現場手帳",
  "short_name": "現場手帳",
- "description": "案件・作業写真・見積書・報告書・請求書を、この端末の中で管理します。",
+ "description": "仕事の依頼、作業写真・部品、書類、経費と給与をこの端末に自動保存します。",
  "background_color": "#f5f7fa",
  "theme_color": "#102841",
  "display": "standalone",

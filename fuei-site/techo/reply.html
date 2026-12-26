@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noimageindex,nosnippet">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#102841">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; frame-src 'none'">
+<title>作業のご連絡｜藤栄工業</title>
+<meta property="og:title" content="作業のご連絡｜藤栄工業">
+<meta property="og:description" content="依頼書の番号をご確認のうえ、確認・完了・ご相談をLINEでご返信ください。">
+<meta property="og:image" content="https://fujisan09.github.io/reUsu/fuei/techo/cover.jpg">
+<link rel="icon" href="../app/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./reply.css">
+<script src="./reply.js" defer></script>
+</head>
+<body>
+<header><div><img src="../app/mark.svg" alt="" width="34" height="34"><strong>藤栄工業</strong><span>現場からのご連絡</span></div></header>
+<main>
+<section id="unavailable"><h1>依頼番号を確認します</h1><p>作業依頼書のボタンかQRコードから開いてください。番号を確認できない場合は、依頼主のLINEに直接ご連絡ください。</p></section>
+<section hidden id="form">
+ <div id="trial-label" class="practice-label" hidden>練習用　送信・保存なし</div>
+ <h1>作業のご連絡</h1>
+ <p>いつもありがとうございます。お手元の依頼書と同じ番号かご確認ください。</p>
+ <div class="num">依頼番号　<strong id="ref"></strong></div>
+ <fieldset><legend>伝えたいことを選んでください</legend>
+ <label class="row"><input type="radio" name="status" value="accepted"><span>依頼内容を確認しました</span></label>
+ <label class="row"><input type="radio" name="status" value="done"><span>作業が完了しました</span></label>
+ <label class="row"><input type="radio" name="status" value="hold"><span>確認・相談があります</span></label>
+ </fieldset>
+ <div class="extra" hidden id="extras">
+   <label>作業完了日<input type="date" id="day" min="1900-01-01" max="2199-12-31" autocomplete="off"></label>
+   <label>作業量（任意）<select id="units"><option value="0">指定しない</option><option value="50">半日・0.5人工</option><option value="100">1日・1人工</option><option value="150">1.5人工</option><option value="200">2人工</option></select></label>
+ </div>
+ <div id="send" hidden>
+  <h2>依頼主にLINEで返信</h2>
+  <p>送信先を選び、トークで送信してください。詳細や写真は同じトークへ続けてお願いします。</p>
+  <textarea id="text" readonly rows="5" aria-label="返信する文面"></textarea>
+  <a id="line" class="green">LINEで送信先を選ぶ <span>↗</span></a>
+  <button type="button" id="copy">返信内容をコピー</button>
+  <p id="result" role="status"></p>
+ </div>
+ <div id="practice" hidden>
+  <div id="practice-answer" hidden>
+   <h2>返信文の見本</h2>
+   <p class="preview-message" id="sample-text" aria-live="polite"></p>
+   <p>実際はここでLINEの送信先を選びます。練習では、続けて依頼主の画面を見てみましょう。</p>
+   <button id="switch-role" type="button" class="green">依頼主の画面を試す　→</button>
+   <section id="confirm-demo" hidden tabindex="-1">
+    <p class="practice-label">依頼主の操作</p>
+    <h2>届いた返事を確認</h2>
+    <p class="trial-job">見本 太郎 さん　／　FE-TRIAL<br>循環ポンプの分解点検と軸受交換</p>
+    <p id="confirm-message"></p>
+    <button id="practice-apply" type="button" class="green">確認して記録する（練習）</button>
+    <p id="practice-result" role="status" tabindex="-1" hidden></p>
+   </section>
+  </div>
+  <div class="foot"><p>この見本では、LINEの送信や実際の手帳への登録はできません。</p>
+   <a href="./sample.html">依頼書の見本に戻る</a>
+   <a href="./">自分の現場手帳を開く</a></div>
+ </div>
+ <p id="production-foot" class="foot">この画面で選んだだけでは送信されません。緊急の連絡は依頼書の電話番号へお願いします。</p>
+</section>
+</main>
+</body>
+</html>
