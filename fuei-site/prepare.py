@@ -200,15 +200,17 @@ def add_guide():
         'index.html', 'guide.css', 'guide.js', 'guide.mp4', 'cover.jpg', 'screen.png',
         'sample-quote.jpg', 'sample-report.jpg', 'sample-invoice.jpg'
     }
-    require(not src.is_symlink() and all(f.is_file() and not f.is_symlink() for f in src.iterdir()),
-            'Unexpected directory or link in the notebook guide')
-    require({f.name for f in src.iterdir()} == allow, 'Unexpected files in the notebook guide')
+    allow.update(f'steps/{i:02}.webp' for i in range(1, 21))
+    require(not src.is_symlink() and not any(f.is_symlink() for f in src.rglob('*')),
+            'Unexpected link in the notebook guide')
+    require({str(f.relative_to(src)) for f in src.rglob('*') if f.is_file()} == allow,
+            'Unexpected files in the notebook guide')
     doc = (src/'index.html').read_text(encoding='utf-8')
     require('noindex,nofollow,noimageindex' in doc and f'property="og:url" content="{BASE}techo/"' in doc,
             'Invalid notebook guide metadata')
     require('href="../app/"' in doc and f'{BASE}techo/cover.jpg' in doc and "connect-src 'none'" in doc,
             'Missing app link, artwork or guide content policy')
-    dest.mkdir(exist_ok=False)
+    (dest/'steps').mkdir(parents=True, exist_ok=False)
     for name in sorted(allow):
         shutil.copyfile(src/name, dest/name)
 

@@ -24,8 +24,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'">
 <link rel="icon" href="../app/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../app/mark-192.png">
-<link rel="stylesheet" href="guide.css">
-<script src="guide.js" defer></script>
+<link rel="stylesheet" href="guide.css?v=2">
+<script src="guide.js?v=2" defer></script>
 </head>
 <body>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -37,7 +37,7 @@
 <symbol viewBox="0 0 24 24" id="zoom"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M10 7v6M7 10h6"/></symbol>
 <symbol viewBox="0 0 24 24" id="lock"><rect x="4" y="10" width="16" height="12" rx="2.5"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></symbol>
 <symbol viewBox="0 0 24 24" id="copy-icon"><rect x="8" y="8" width="13" height="14" rx="2"/><path d="M16 5V4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h.5"/></symbol>
-<symbol viewBox="0 0 24 24" id="check"><path d="m4 12 5.5 5.5L20 6"/></symbol>
+<symbol viewBox="0 0 24 24" id="photos"><rect x="5.8" y="3" width="16" height="15.2" rx="2"/><path d="M2 7v12a2 2 0 0 0 2 2h13M6 15l4-4 4 3 4-5 3.5 4.3"/><circle cx="11" cy="7.5" r="1"/></symbol>
 <symbol viewBox="0 0 24 24" id="message"><path d="M5.7 18A8.3 8.3 0 0 1 2 11C2 6.2 6.4 2.7 12 2.7S22 6.2 22 11c0 6.5-8.6 9.5-12 10.6l.5-2.7c-1.7 0-3.4-.3-4.8-.9Z"/><path d="M7.4 11h.1m4.4 0h.1m4.4 0h.1" stroke-width="2.8"/></symbol>
 </svg>
 <main>
@@ -55,12 +55,12 @@
     <p>見積の明細をそのまま請求書に。<br>写真と作業の記録から報告書も作れます。</p>
     <div class="actions">
      <a class="btn open" href="../app/">現場手帳を開く<svg aria-hidden="true"><use href="#arrow"/></svg></a>
-     <a class="btn film" href="guide.mp4" data-panel="video"><svg aria-hidden="true"><use href="#play"/></svg>動画で使い方を見る<span>1:08</span></a>
+     <a class="btn film" href="guide.mp4?v=2" data-panel="video"><svg aria-hidden="true"><use href="#play"/></svg>動画で使い方を見る<span>1:10</span></a>
     </div>
     <div class="assure"><svg aria-hidden="true"><use href="#lock"/></svg>ログイン不要<span></span>入力した記録はこの端末に保存</div>
    </div>
    <div class="showcase" aria-hidden="true">
-    <div class="phone"><img src="screen.png" fetchpriority="low" width="780" height="1688" alt=""></div>
+    <div class="phone"><img src="screen.png" loading="lazy" fetchpriority="low" width="780" height="1688" alt=""></div>
    </div>
   </div>
  </div>
@@ -76,6 +76,7 @@
 </section>
 <section class="wrap how" id="how" aria-labelledby="step-title">
  <h2 id="step-title">最初の1件を作る</h2>
+ <a href="steps/01.webp" class="walk" data-panel="step-1"><svg aria-hidden="true"><use href="#photos"/></svg>画像で手順を見る<svg aria-hidden="true"><use href="#chevron"/></svg></a>
  <ol>
   <li><span>1</span><div><h3>案件名を入れる</h3><p>「案件を追加」を押して、「ポンプ整備」など仕事の名前を登録します。</p></div></li>
   <li><span>2</span><div><h3>現場で写真と作業を記録</h3><p>「作業を記録」で、実際に行った作業を選びます。部品の品番を残せば後で探せます。</p></div></li>
@@ -100,14 +101,18 @@
 </main>
 <dialog id="media" aria-labelledby="media-title">
  <div class="viewer">
-  <div class="viewer-bar"><h2 id="media-title">使い方</h2><button type="button" class="dismiss" aria-label="閉じる" data-close><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+  <div class="viewer-bar"><h2 id="media-title" aria-live="polite">使い方</h2><select id="chapters" hidden aria-label="見たい手順を選ぶ"></select><button type="button" class="dismiss" aria-label="閉じる" data-close><svg aria-hidden="true"><use href="#close"/></svg></button></div>
   <div class="video-pane" hidden>
-   <video controls playsinline webkit-playsinline preload="none" src="guide.mp4" aria-label="現場手帳の使い方。文字とタップ位置で説明する無音の動画"></video>
-   <a class="direct" href="guide.mp4">再生できないときは動画を直接開く</a>
+   <video controls playsinline webkit-playsinline preload="none" src="guide.mp4?v=2" poster="steps/01.webp" aria-label="現場手帳の使い方。文字とタップ位置で説明する無音の動画"></video>
+   <div class="video-tools">
+    <a class="direct" href="guide.mp4?v=2">動画を直接開く</a>
+    <a href="steps/01.webp" class="walk" data-panel="step-1"><svg aria-hidden="true"><use href="#photos"/></svg>画像で手順を見る</a>
+   </div>
   </div>
   <div class="photo-pane" hidden>
-   <div class="paper-scroll" tabindex="0" aria-label="書類の見本。画像を押して拡大・縮小"><button type="button" class="image-button" aria-label="書類を拡大する"><img alt=""></button></div>
-   <div class="tool-row"><button type="button" data-prev><svg aria-hidden="true"><use href="#chevron"/></svg>前へ</button><button type="button" data-zoom aria-pressed="false">拡大</button><button type="button" data-next>次へ<svg aria-hidden="true"><use href="#chevron"/></svg></button></div>
+   <div class="paper-scroll" tabindex="0" aria-label="画像を押して拡大・縮小"><button type="button" class="image-button" aria-label="書類を拡大する"><img alt=""></button></div>
+   <p id="step-caption" class="sr-only" aria-live="polite"></p>
+   <div class="tool-row"><button type="button" data-prev><svg aria-hidden="true"><use href="#chevron"/></svg>前へ</button><button type="button" data-zoom aria-pressed="false">拡大</button><button type="button" data-next>次へ<svg aria-hidden="true"><use href="#chevron"/></svg></button><a hidden class="nextapp" href="../app/">手帳を開く</a></div>
   </div>
  </div>
 </dialog>
