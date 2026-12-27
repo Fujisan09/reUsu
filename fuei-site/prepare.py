@@ -202,6 +202,7 @@ def add_guide():
         'index.html', 'guide.css', 'guide.js', 'guide.mp4', 'team.mp4', 'cost.mp4', 'cover.jpg', 'screen.png',
         'sample-quote.jpg', 'sample-report.jpg', 'sample-invoice.jpg',
         'line.html', 'line.css', 'line.js', 'line-card.jpg',
+        'day.html', 'day.css', 'day.js', 'day.mp4', 'day.vtt', 'day-card.jpg', 'day-poster.jpg',
         'photo.html', 'photo.css', 'photo-card.jpg', 'photo.mp4', 'sample-photos.jpg', 'sample-photos.pdf',
         'reply.html', 'reply.js', 'reply.css', 'sample.html', 'sample-order.jpg', 'sample-order.pdf'
     }
@@ -215,6 +216,14 @@ def add_guide():
             'Invalid notebook guide metadata')
     require('href="./"' in doc and f'{BASE}techo/cover.jpg' in doc and "connect-src 'none'" in doc,
             'Missing app link, artwork or guide content policy')
+    day = (src/'day.html').read_text(encoding='utf-8')
+    require('href="./day.html"' in doc and 'noindex,nofollow,noimageindex' in day
+            and f'property="og:url" content="{BASE}techo/day.html"' in day
+            and f'{BASE}techo/day-card.jpg' in day and 'href="./"' in day
+            and "connect-src 'none'" in day and 'src="./day.mp4"' in day
+            and 'src="./day.vtt"' in day and '<form' not in day, 'Invalid workday video page')
+    with (src/'day.mp4').open('rb') as clip:
+        require(clip.read(8)[4:] == b'ftyp', 'Invalid workday video')
     (dest/'steps').mkdir(parents=True, exist_ok=False)
     for name in sorted(allow):
         shutil.copyfile(src/name, dest/('help.html' if name=='index.html' else name))
