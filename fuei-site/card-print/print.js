@@ -2,7 +2,7 @@
   'use strict';
   const q = selector => document.querySelector(selector);
   const all = selector => [...document.querySelectorAll(selector)];
-  const fileName = 'fuei-11.pdf';
+  const fileName = 'fujiei-11.pdf';
   const baseURL = q('meta[property="og:url"]').content;
   const proof = q('#proof');
   const gate = q('#unlock');
@@ -38,7 +38,7 @@
     showGate('名刺を読み込んでいます…',false,false);
     let raw;
     try {
-      const response = await fetch('card.bin',{credentials:'omit',referrerPolicy:'no-referrer'});
+      const response = await fetch('card.bin?v=3',{credentials:'omit',referrerPolicy:'no-referrer'});
       if (!response.ok) throw Error();
       raw = await response.arrayBuffer();
     } catch (_) {
@@ -64,7 +64,7 @@
       showGate('リンクを確認できませんでした。届いたリンクをもう一度開いてください。',true,false);
       return;
     }
-    sharedURL = baseURL + '?openExternalBrowser=1#' + token;
+    sharedURL = baseURL + '?openExternalBrowser=1&v=3#' + token;
     if (location.hash !== '#' + token) {
       try { history.replaceState(null,'',location.pathname + location.search + '#' + token); } catch (_) {}
     }
@@ -73,7 +73,7 @@
       button.querySelector('img').src = urls[button.dataset.side];
     });
     q('#download').href = urls.pdf;
-    q('#openfile').href = baseURL + 'pdf/?openExternalBrowser=1#' + token;
+    q('#openfile').href = baseURL + 'pdf/?openExternalBrowser=1&v=3#' + token;
     try {
       if (navigator.share && navigator.canShare && navigator.canShare({files:[file]})) q('#sharefile').hidden = false;
     } catch (_) {}
@@ -105,7 +105,7 @@
     }
   });
   q('#download').addEventListener('click',() => {
-    q('#save-status').textContent='保存先で「fuei-11.pdf」を確認してください。見つからない場合は「PDFを開く」から保存できます。';
+    q('#save-status').textContent='保存先で「fujiei-11.pdf」を確認してください。見つからない場合は「PDFを開く」から保存できます。';
   });
   async function copy(value,button) {
     q('#manual').hidden=true;
@@ -132,13 +132,13 @@
   q('#copy-link').addEventListener('click',()=>{
     if (!sharedURL) return;
     copy([
-      '達也、11番の名刺を直したよ！',
-      '表裏と連絡先を確認して、問題なければこのページからPDFを保存してね。',
+      '達也、11番の名刺の英字を「FUJIEI KOGYO」に直して、裏面のQRコード下の文字も外したよ。',
+      '前のPDFと間違えないように、表裏と連絡先を確認してから、このページで新しいPDFを保存してね。',
       sharedURL,'',
       'アクセアでの注文手順',
       '① ページの「アクセアの名刺印刷を開く」からログイン（初回は無料会員登録）。',
       '② 両面カラー・100枚を選んで、用紙はマットポスト220kgがおすすめ。',
-      '③ 「参照」から fuei-11.pdf を1つ入稿。1ページ目が表、2ページ目が裏だよ。',
+      '③ 「参照」から fujiei-11.pdf を1つ入稿。1ページ目が表、2ページ目が裏だよ。',
       '④ 受取方法と支払い、合計金額を確認して注文してね。'
     ].join('\n'),q('#copy-link'));
   });
